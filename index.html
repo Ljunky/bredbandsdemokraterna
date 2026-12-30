@@ -171,7 +171,7 @@ const $=i=>document.getElementById(i);
 
 /* Röster. Fyll i de två raderna så delar alla besökare på samma räknare (kör supabase.sql först).
    Använd bara den publika nyckeln (publishable/anon), aldrig service_role. Tomt = varje telefon räknar för sig. */
-const SUPABASE_URL='',SUPABASE_KEY='';
+const SUPABASE_URL='https://sddqeneoguvvscaupwoz.supabase.co',SUPABASE_KEY='sb_publishable_Anot0wr3eUtUxg3VSfhp5Q_xdBGxgyq';
 const MAL=648,NYCKEL='bbd-roster';let roster=0;
 const las=()=>{try{return Math.max(0,parseInt(localStorage.getItem(NYCKEL))||0)}catch{return 0}};
 const spara=n=>{try{localStorage.setItem(NYCKEL,n)}catch{}};
