@@ -72,13 +72,13 @@ h1{font-size:clamp(56px,8.6vw,112px);line-height:.92;letter-spacing:-.04em}
 .rakn button{background:var(--or);color:var(--ink);width:100%;font-size:21px;min-height:64px;margin-top:20px}.rakn button:hover{background:#ff8b45}
 .rakn button:focus-visible{outline-color:#fff}
 .rakn p{min-height:1.5em}
-#rosta #kvitto{margin-top:16px;font-size:16px;color:#FFC08F}#rosta #lugn{margin:16px 8px 0;font-size:16px}#kvitto a{color:inherit}
+#rosta #ofta{font-size:22px;font-weight:700;margin-top:10px}#rosta #kvitto{margin-top:16px;font-size:16px;color:#FFC08F}#rosta #lugn{margin:16px 8px 0;font-size:16px}#kvitto a{color:inherit}
 #skylt{background:var(--or);color:var(--ink);font-weight:700;font-size:21px;line-height:1.25;border-radius:12px;padding:16px;animation:bl 1.2s steps(2,jump-none) 6}
 @keyframes bl{from{background:#fff}to{background:var(--or)}}
 </style>
 <section id="rosta" class="band"><div class="in">
 <div><h2>648 röster räckte till riksdagen. Johannes nöjer sig med Täby.</h2><p>”Demokrati fungerar bara om man röstar rätt. Rösta på mig nu, så ska ni slippa besväras av fler val.”</p></div>
-<div><div class="rakn"><b id="tal">648</b><p id="kvar" aria-live="polite">röster kvar till kommunhuset</p><p id="skylt" hidden>Valet är avgjort. Johannes är kommunalråd. Lösenordet kommer per post.</p><button id="ja">Han har min röst</button><p id="kvitto" aria-live="polite" hidden></p></div><p id="lugn"><b>Lugn, det är bara en knapp.</b> Rösten är inte bindande och räknas inte i något riktigt val. Inget namn, inget BankID och inget medlemskap. Det enda som händer är att siffran ändras och att Johannes blir lite mallig.</p></div>
+<div><div class="rakn"><b id="tal">648</b><p id="kvar" aria-live="polite">röster kvar till kommunhuset</p><p id="skylt" hidden>Valet är avgjort. Johannes är kommunalråd. Lösenordet kommer per post.</p><p id="ofta">Rösta tidigt. Rösta ofta.</p><button id="ja">Han har min röst</button><p id="kvitto" aria-live="polite" hidden></p></div><p id="lugn"><b>Lugn, det är bara en knapp.</b> Rösten är inte bindande och räknas inte i något riktigt val. Inget namn, inget BankID och inget medlemskap. Det enda som händer är att siffran ändras och att Johannes blir lite mallig.</p></div>
 </div></section>
 
 <style>
@@ -104,13 +104,24 @@ h1{font-size:clamp(56px,8.6vw,112px);line-height:.92;letter-spacing:-.04em}
 <section id="manifest" class="band"><div class="in"><h2>Täby ska aldrig lagga efter.</h2>
 <ul>
 <li><h3>Säg upp ert bredband</h3><p>Lösenordet står på min brevlåda.</p></li>
-<li><h3>Folkbunkern</h3><p>Ett hem för alla. Under jord.</p></li>
-<li><h3>Fast shaman</h3><p>Vi lovar en fast namngiven shaman åt alla.</p></li>
-<li><h3>Lånegaranti</h3><p>Behöver du ett tält, en såg eller en yxa? Johannes har tre.</p></li>
+<li><h3>Folkbunkern</h3><p>Ett hem för alla. Under jord. Danderyd ska betala.</p></li>
+<li><h3>Shamangaranti</h3><p>Egen husshaman inom 90 dagar. Akuta fall hänvisas till 1177.</p></li>
+<li><h3>Sänkt trottoarkant</h3><p>Andra partier vill sänka skatten. Vi börjar där det tar i.</p></li>
+<li><h3>Köfri Vikingaväg</h3><p>Alla jobbar hemma. Ni har ju wifi.</p></li>
 <li><h3>Tryggare pension</h3><p>Panten ska räknas som pensionssparande.</p></li>
 <li><h3>Cirkulär ekonomi</h3><p>Alla ska ha rätt att kissa på sin egen tomt.</p></li>
+<li><h3>Mer tid, färre val</h3><p>Skottår varje år. Valår aldrig.</p></li>
 </ul>
-<p class="slut">Gratis i 40 år. Nu vill han ha betalt.</p></div></section>
+<p class="slut">Hittills har han gjort det gratis. Nu vill han ha betalt.</p></div></section>
+
+<style>
+#sista{background:var(--ink);color:#fff;min-height:100vh;min-height:100svh;display:grid;align-items:center}
+#sista figure{margin:0 auto;width:100%;max-width:1120px}
+#sista blockquote{font-size:clamp(44px,9.2vw,116px);line-height:1;letter-spacing:-.035em;text-wrap:balance}#sista blockquote::before{font-size:1.6em;height:.62em}
+#sista span{display:block}#sista span+span{margin-top:.3em}
+#sista figcaption{margin-top:32px;font-size:clamp(19px,2.2vw,26px);font-weight:700;color:#FFC08F}
+</style>
+<section id="sista" class="band"><figure><blockquote><span>Jag vill inte vara ert val i år.</span> <span>Jag vill vara ert sista.</span></blockquote><figcaption>Johannes, partiledare</figcaption></figure></section>
 
 <style>
 .cit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:44px 64px;margin:0 0 clamp(56px,8vw,88px)}
