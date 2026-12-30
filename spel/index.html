@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Valspelet</title>
+<meta name="claude:search" content="Skämtspel om det påhittade partiet Bredbandsdemokraterna i Täby. Spelaren sorterar fallande valsedlar, tusenlappar och öl till urnan, soptunnan eller partiledaren genom fem banor, medan kartan färgas orange av wifi. Tecknat sorteringsspel i arkadstil för mobil och dator, släkt med Tetris.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--or:#FF6A13;--ink:#17172B;--pad:#DDE4EA}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:dark;background:var(--ink);color:#fff;font:500 17px/1.4 'Familjen Grotesk',system-ui,sans-serif;overflow-x:clip}
+h1,p{margin:0}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:hover{background:var(--pad)}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#spel{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px;background:var(--ink)}
+#spel>*{width:min(100%,calc((100dvh - 78px)*.5555))}
+#spel.full{position:fixed;inset:0;z-index:9;padding:max(6px,env(safe-area-inset-top,0px)) 6px max(6px,env(safe-area-inset-bottom,0px))}
+#scen{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:400/720;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#scen>svg,#scen>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.kn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kn button{min-height:52px;padding:4px}.kn button:nth-child(2){background:var(--or)}
+.ov{position:absolute;right:8px;top:9%;display:flex;flex-direction:column;gap:8px;z-index:2}.ov a,.ov button{width:44px;height:44px;padding:10px;border-radius:50%;background:var(--ink)}.ov svg{display:block;width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ov button[aria-pressed=true]{background:var(--or)}
+#ruta{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:12px;padding:31% 22px 0;background:linear-gradient(rgb(23 23 43/.95) 46%,rgb(23 23 43/0) 68%);cursor:default}
+#ruta[hidden]{display:none}#ruta h1{font-size:clamp(32px,9vw,44px);line-height:1;letter-spacing:-.03em;text-wrap:balance}#ruta p{font-size:18px;line-height:1.3;max-width:20em;text-wrap:balance}
+#ruta button{background:var(--or);min-height:58px;padding:10px 34px;font-size:21px}#ruta button:hover{background:#ff8b45}
+#ny{display:flex;gap:10px;justify-content:center}#ny svg{width:74px;height:74px;background:var(--pad);border-radius:16px;padding:7px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="papp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#DCD6CE"/></linearGradient>
+<linearGradient id="opap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8B45"/><stop offset="1" stop-color="#EC5505"/></linearGradient>
+<linearGradient id="glas" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9A5426"/><stop offset=".35" stop-color="#6E3716"/><stop offset="1" stop-color="#3C1C0B"/></linearGradient>
+<linearGradient id="mut" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6CDA8"/><stop offset="1" stop-color="#B98A5A"/></linearGradient>
+<linearGradient id="grt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5E9A74"/><stop offset=".5" stop-color="#3E7655"/><stop offset="1" stop-color="#234A36"/></linearGradient>
+<linearGradient id="box" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#E8EBF0"/><stop offset="1" stop-color="#B4BCC9"/></linearGradient>
+<linearGradient id="hav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9AD3E0"/><stop offset="1" stop-color="#5FA9C4"/></linearGradient>
+<linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9CFD2"/><stop offset="1" stop-color="#9FA8AE"/></linearGradient>
+<linearGradient id="gras" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DBB63"/><stop offset="1" stop-color="#3F8449"/></linearGradient>
+<symbol id="blom" viewBox="60 40 280 345"><g fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round"><path d="M90.4 110.4A155 155 0 0 1 309.6 110.4M122.2 142.2A110 110 0 0 1 277.8 142.2M154 174A65 65 0 0 1 246 174"/><path d="M200 225V368" stroke-width="18"/></g><g fill="currentColor"><circle cx="200" cy="220" r="23"/><path d="M200 358C200 306 240 280 304 280C304 332 264 358 200 358ZM200 358C200 306 160 280 96 280C96 332 136 358 200 358Z"/></g></symbol>
+<symbol id="p-bbd" viewBox="0 0 100 100"><g transform="rotate(-7 50 50)" stroke-linejoin="round"><path d="M24 8H78V92H24Z" fill="url(#opap)" stroke="#2A1712" stroke-width="2.6"/><path d="M66 8H78V92H70Q74 50 66 8Z" fill="#8A2C00" opacity=".22"/><path d="M27 11H46L30 60V89H27Z" fill="#fff" opacity=".2"/><g color="#fff"><use href="#blom" x="36" y="17" width="30" height="37"/></g><path d="M33 63H69M33 71H69M33 79H56" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></g></symbol>
+<symbol id="p-sedel" viewBox="0 0 100 100"><g transform="rotate(-9 50 50)" stroke-linejoin="round"><path d="M5 30Q28 24 50 30T95 30V72Q72 78 50 72T5 72Z" fill="url(#mut)" stroke="#2A1712" stroke-width="2.6"/><path d="M10 35Q30 30 50 35T90 35V67Q70 72 50 67T10 67Z" fill="none" stroke="#8A5A33" stroke-width="1.4"/><circle cx="70" cy="51" r="13" fill="#F4E4C8" stroke="#8A5A33" stroke-width="1.4"/><path d="M61 50q9-4 18 0l3 4q-12-4-24 0zM64 49q0-9 6-9t6 9z" fill="#5B4636"/><text x="33" y="56" font-size="17" font-weight="700" text-anchor="middle" fill="#5A3416">1000</text><path d="M20 62H46" stroke="#8A5A33" stroke-width="2"/></g></symbol>
+<symbol id="p-ol" viewBox="0 0 100 100"><g transform="rotate(8 50 50)" stroke-linejoin="round"><path d="M44 12H56V32C57 38 66 42 66 52V92Q50 97 34 92V52C34 42 43 38 44 32Z" fill="url(#glas)" stroke="#2A1712" stroke-width="2.6"/><path d="M42 6H58V14Q50 17 42 14Z" fill="#F2B632" stroke="#2A1712" stroke-width="2.4"/><path d="M34.5 56Q50 60 65.5 56V80Q50 84 34.5 80Z" fill="#F7E8C6" stroke="#2A1712" stroke-width="1.6"/><path d="M38 47Q37 70 39 90" stroke="#E2A36F" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/><g fill="#C3362B"><path d="M42 68l8-7 8 7-8 7z"/></g></g></symbol>
+<symbol id="p-router" viewBox="0 0 100 100"><g stroke="#2A1712" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M74 50L80 18" stroke-width="6"/><path d="M12 50Q50 42 88 50L92 76Q50 84 8 76Z" fill="url(#box)"/></g><g fill="#C3362B"><circle cx="24" cy="64" r="3.4"/></g><g fill="#9BA3AF"><circle cx="36" cy="65" r="3"/><circle cx="47" cy="65.5" r="3"/></g><path d="M60 58l14 13M74 58L60 71" stroke="#C3362B" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="p-ligg" viewBox="0 0 100 100"><g transform="rotate(-24 50 50)" stroke="#2A1712" stroke-width="2.6"><rect x="10" y="34" width="74" height="34" rx="6" fill="#4F86C6"/><path d="M12 56H84V62Q84 68 78 68H16Q11 66 12 56Z" fill="#1E3F70" opacity=".45" stroke="none"/><ellipse cx="84" cy="51" rx="9" ry="17" fill="#7FB0E4"/><path d="M84 41a5 10 0 1 1-3 14" fill="none" stroke-width="2"/><path d="M26 34V68M62 34V68" stroke="#17172B" stroke-width="5"/></g></symbol>
+<g id="tunna" stroke-linejoin="round"><ellipse cx="48" cy="118" rx="46" ry="8" fill="#1B2A20" opacity=".35"/><path d="M12 28H84L77 114Q48 122 19 114Z" fill="url(#grt)" stroke="#2A1712" stroke-width="2.6"/><path d="M30 40L34 106M48 40V108M66 40L62 106" stroke="#1D3D2C" stroke-width="4" stroke-linecap="round"/><path d="M34 60l14-12 14 12M48 50v24" fill="none" stroke="#DCEBDF" stroke-width="0"/><path d="M6 18Q48 6 90 18V30Q48 38 6 30Z" fill="#5E9A74" stroke="#2A1712" stroke-width="2.6"/><path d="M12 20Q48 11 80 19" stroke="#A9D3B6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M36 13Q48 2 60 13" fill="none" stroke="#2A1712" stroke-width="5"/></g>
+<g id="urna" stroke-linejoin="round"><ellipse cx="55" cy="118" rx="56" ry="9" fill="#1B2A20" opacity=".35"/><path d="M4 34L18 18H92L106 34Z" fill="#F7F9FB" stroke="#2A1712" stroke-width="2.6"/><path d="M34 26H76" stroke="#17172B" stroke-width="5.5" stroke-linecap="round"/><path d="M4 34H106V110Q55 122 4 110Z" fill="url(#box)" stroke="#2A1712" stroke-width="2.6"/><path d="M8 38H20V108L8 106Z" fill="#fff" opacity=".7"/><rect x="26" y="46" width="58" height="52" rx="5" fill="url(#opap)" stroke="#2A1712" stroke-width="1.8"/><g color="#fff"><use href="#blom" x="38" y="51" width="34" height="42"/></g></g>
+<g id="trad"><ellipse cx="0" cy="3" rx="9" ry="3" fill="#1b2a20" opacity=".25"/><path d="M-1.8 2L-1.2-8H1.2L1.8 2Z" fill="#6B4226"/><circle cy="-13" r="8.5" fill="#3F8A52" stroke="#23402C" stroke-width="1"/><path d="M-6-17a7 7 0 0 1 7-3" stroke="#8CCB7F" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+<g id="hus"><path d="M-9 0V-9L0-16 9-9V0Z" fill="#B5402F" stroke="#3A1712" stroke-width="1"/><path d="M-11-8L0-17 11-8" fill="none" stroke="#33302F" stroke-width="3" stroke-linejoin="round"/><path d="M-2.2 0V-6H2.2V0ZM-7-6h3v3h-3zM4-6h3v3H4z" fill="#fff"/></g>
+<path id="kommun" d="M62 172C66 138 104 116 146 124C178 106 222 122 248 104C290 90 330 112 344 148C370 170 368 208 380 240C390 276 372 302 350 320C352 356 330 382 300 394C286 430 250 454 214 446C180 460 150 440 138 408C108 394 84 366 82 330C54 312 40 274 54 244C38 222 48 190 62 172Z"/>
+<clipPath id="ck"><use href="#kommun"/></clipPath>
+<clipPath id="cv"></clipPath><clipPath id="cm"><path d="M0 400H400V622H0Z"/></clipPath>
+</defs></svg>
+<div id="spel"><div id="scen" tabindex="0" aria-label="Valspelet. Vänsterpil slänger i soptunnan, nedåtpil lägger i urnan, högerpil ger till Johannes, mellanslag håller kvar.">
+<svg viewBox="0 0 400 720" preserveAspectRatio="none" role="img" aria-label="Spelscen med karta över Täby, soptunna, valurna och partiledaren">
+<rect width="400" height="720" fill="url(#hav)"/>
+<path d="M0 50H400V200Q386 190 378 214C400 260 392 306 366 330Q400 352 400 392V462Q340 492 280 474T150 488 0 470Z" fill="#B9D7A6"/><path d="M0 50H400V120Q300 70 230 96T60 116 0 200Z" fill="#CBE2B7"/>
+<path d="M0 118Q34 96 58 130T40 210 0 220Z" fill="#7FC2D6" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M0 470Q80 502 150 488T280 474T400 462" fill="none" stroke="#fff" stroke-width="5" opacity=".55"/><g stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".5"><path d="M20 520h34M36 532h22M150 540h40M168 552h20M60 572h26M190 586h30"/></g>
+<use href="#kommun" fill="#2B4A3A" opacity=".35" transform="translate(5 10)"/><use href="#kommun" fill="url(#land)" stroke="#2A1712" stroke-width="3"/>
+<g clip-path="url(#ck)"><g fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"><path d="M130 128Q150 220 112 300M250 108Q262 200 236 300T214 446M350 150Q300 200 312 280T290 392M60 250Q160 262 250 230T376 250M90 350Q190 330 300 350"/></g>
+<g clip-path="url(#cv)"><use href="#kommun" fill="#FF6A13"/><path d="M60 120C160 100 300 90 350 140C250 150 120 170 60 300Z" fill="#FFA05F" opacity=".75"/><g fill="none" stroke="#FFC08F" stroke-opacity=".7" stroke-width="2"><path d="M130 128Q150 220 112 300M250 108Q262 200 236 300T214 446M350 150Q300 200 312 280T290 392M60 250Q160 262 250 230T376 250M90 350Q190 330 300 350"/></g></g>
+<path d="M176 232C186 208 218 206 230 222C246 240 232 266 208 266C188 268 170 252 176 232Z" fill="#7FC2D6" stroke="#2A1712" stroke-width="1.6"/><path d="M188 230q14-10 28-3" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/></g>
+<g id="pynt"></g><g id="wifi"></g><g id="namn" font-size="12.5" font-weight="700" text-anchor="middle" fill="#17172B" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"></g>
+<path d="M0 640Q90 604 200 622T400 612V720H0Z" fill="url(#gras)" stroke="#23402C" stroke-width="2.5"/><path d="M0 652Q90 616 200 634T400 624" fill="none" stroke="#B5DE8D" stroke-width="3" opacity=".8"/>
+<g stroke="#2B6237" stroke-width="2" stroke-linecap="round"><path d="M20 700l-3-9M26 702l2-10M112 706l-3-9M118 706l3-8M214 700l-3-8M220 702l2-9"/></g>
+<g clip-path="url(#cm)"><g id="obs" style="transition:transform .35s cubic-bezier(.3,1.5,.5,1);transform:translateY(130px)"><g stroke="#2A1712" stroke-width="2.4" stroke-linejoin="round"><path d="M42 650Q42 606 78 602H106Q142 606 142 650Z" fill="#2F4C77"/><path d="M80 584h24v22q-12 10-24 0z" fill="#CF8F66"/><path d="M66 552Q64 532 92 530Q120 532 118 552Q118 590 92 598Q66 590 66 552Z" fill="#EDB28A"/><path d="M84 580q8-5 16 0" fill="none"/><path d="M60 542Q62 508 92 508T124 542Z" fill="#2F4C77"/><path d="M56 540Q92 528 128 540L126 548Q92 537 58 548Z" fill="#203655"/><rect x="66" y="546" width="24" height="17" rx="7" fill="#33363F"/><rect x="94" y="546" width="24" height="17" rx="7" fill="#33363F"/><circle cx="78" cy="554.5" r="7" fill="#8FD0EA"/><circle cx="106" cy="554.5" r="7" fill="#8FD0EA"/></g><text x="92" y="530" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle">OBSERVATÖR</text></g></g>
+<path d="M44 640Q40 596 66 600Q74 580 94 592Q116 578 124 600Q150 598 142 640Z" fill="#3F8A52" stroke="#23402C" stroke-width="2.5" id="buske"/><path d="M58 616q6-10 16-8M100 606q10-6 18 2" stroke="#8CCB7F" stroke-width="3" fill="none" stroke-linecap="round"/>
+<use href="#tunna" transform="translate(4 592) scale(.96)"/><use href="#urna" transform="translate(104 588)"/>
+<path d="M226 694Q236 676 300 676T392 698Q388 716 310 716T226 694Z" fill="#8C9298" stroke="#2A1712" stroke-width="2.2"/><path d="M232 692Q244 680 300 680T384 696Q350 690 304 691T232 692Z" fill="#C3C8CC"/><path d="M262 712l8-18M322 715l-4-22M362 710l-10-16" stroke="#6A7076" stroke-width="2" stroke-linecap="round"/>
+<g fill="#15181C"><path d="M268 688Q330 676 396 690Q392 704 344 706Q300 700 268 688Z" opacity=".22"/><ellipse cx="282" cy="691.5" rx="25" ry="4.5" opacity=".55"/><ellipse cx="341" cy="708" rx="16" ry="4.5" opacity=".55"/></g>
+<g id="hog"></g><g><rect width="400" height="54" fill="#17172B"/><text id="proc" x="14" y="36" font-size="25" font-weight="700" fill="#FF8B45">8 %</text><text x="92" y="22" font-size="13.5" font-weight="700" fill="#fff" id="hudt"></text><rect x="92" y="31" width="176" height="10" rx="5" fill="#fff" opacity=".22"/><rect id="bar" x="92" y="31" width="0" height="10" rx="5" fill="#FF6A13"/><use href="#p-sedel" x="282" y="9" width="36" height="36"/><text id="peng" x="319" y="34" font-size="17" font-weight="700" fill="#fff">0</text><text id="po" x="392" y="34" font-size="15" font-weight="700" fill="#FFC08F" text-anchor="end">0</text></g>
+</svg>
+<canvas id="duk" width="800" height="1440"></canvas>
+<svg viewBox="0 0 400 720" preserveAspectRatio="none" id="fram" aria-hidden="true"><g id="prat" opacity="0" style="transition:opacity .2s"><path d="M34 344H262Q272 344 272 354V392Q272 402 262 402H254L276 420 226 402H34Q24 402 24 392V354Q24 344 34 344Z" fill="#fff" stroke="#2A1712" stroke-width="2.5" stroke-linejoin="round"/><text id="pt" x="148" y="379" font-size="17" font-weight="700" text-anchor="middle" fill="#17172B"></text></g><g id="fall"></g></svg>
+
+<div class="ov"><a href="../index.html" aria-label="Till partiets sajt"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4Z"/></svg></a><button id="hel" aria-label="Helskärm" aria-pressed="false"><svg viewBox="0 0 24 24"><path id="help" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="ljud" aria-label="Ljud" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9Z"/><path id="ljp" d="M17 9q2 3 0 6"/></svg></button></div>
+<div id="ruta" aria-live="polite"><div id="ny"></div><h1 id="rh"></h1><p id="rp"></p><button id="rk"></button></div>
+</div>
+<div class="kn"><button id="kv">Släng</button><button id="kn">Urnan</button><button id="kh">Johannes</button></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),lugn=matchMedia('(prefers-reduced-motion: reduce)');
+const SED=[['#E8112D','#fff'],['#1B49DD','#fff'],['#F2D02C','#1E4E9C'],['#0B8A45','#fff'],['#8E1B1B','#fff'],['#1D3C8F','#fff'],['#58A846','#F3D43B'],['#2B8FD6','#fff']];
+const valsedel=(f,b)=>`<g transform="rotate(5 50 50)" stroke-linejoin="round"><path d="M24 8H78V92H24Z" fill="url(#papp)" stroke="#2A1712" stroke-width="2.6"/><path d="M25.3 9.3H76.7V38H25.3Z" fill="${f}"/><path d="M25.3 33H76.7V38H25.3Z" fill="${b}" opacity=".85"/><path d="M66 9H77V91H70Q74 50 66 9Z" fill="#2A1712" opacity=".13"/><path d="M33 50H69M33 60H69M33 70H69M33 80H54" stroke="#8E8A88" stroke-width="3.4" stroke-linecap="round"/></g>`;
+/* Karta */
+const ORT=[['Täby kyrkby',118,186],['Vallatorp',206,166],['Ella gård',118,296],['Karby',286,136],['Gribbylund',288,232],['Täby centrum',206,336],['Arninge',330,190],['Hägernäs',334,292],['Viggbyholm',276,352],['Näsbypark',214,412]];
+const PY=[['trad',88,226],['trad',152,152],['hus',168,196],['trad',250,160],['hus',244,284],['trad',160,330],['hus',94,344],['trad',178,384],['hus',256,390],['trad',312,336],['hus',350,250],['trad',300,170],['trad',146,250],['hus',246,196],['trad',330,146],['trad',262,428]];
+$('pynt').innerHTML=PY.map(([t,x,y])=>`<use href="#${t}" transform="translate(${x} ${y})"/>`).join('');
+$('namn').innerHTML=ORT.map(([n,x,y])=>`<text x="${x}" y="${y+16}">${n}</text>`).join('');
+$('cv').innerHTML=ORT.map(([,x,y])=>`<circle cx="${x}" cy="${y}" r="0"/>`).join('');
+$('wifi').innerHTML=ORT.map(([,x,y])=>`<g transform="translate(${x} ${y-2}) scale(0)"><circle r="14" cy="-5" fill="#fff" stroke="#2A1712" stroke-width="1.8"/><g fill="none" stroke="#FF6A13" stroke-width="2.6" stroke-linecap="round"><path d="M-8-8A11 11 0 0 1 8-8M-4.6-4.4A6.5 6.5 0 0 1 4.6-4.4"/></g><circle cy="0" r="2" fill="#FF6A13"/></g>`).join('');
+const ring=[...$('cv').children],wf=[...$('wifi').children],rad=ORT.map(()=>0);/* Figuren: en stillbild som böjs i remsor, så att han andas, lutar sig, sträcker handen och vinglar */
+const BILD=Array.from({length:11},(_,i)=>{const b=new Image();b.src=`s${i}.webp`;return b});
+const duk=$('duk'),c=duk.getContext('2d'),mel=document.createElement('canvas');mel.width=500;mel.height=860;const m=mel.getContext('2d');
+const HOJD=330,SK=HOJD/760,X0=211,Y0=382;let niva=0,blixt=0,strack=0,full=0,hopp=0,glad=0,mutor=0,ol=0;
+const rita=t=>{const s=lugn.matches?0:1,b=BILD[niva];c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,400,720);if(!b.complete||!b.naturalWidth)return;
+ m.clearRect(0,0,500,860);
+ for(let x=0;x<420;x+=4){const u=Math.max(0,(150-x)/150),dy=-(strack*46+Math.sin(t*2.1)*5*s)*u*u;m.drawImage(b,x,0,4,760,x+40,50+dy,4.6,760)}
+ const and=Math.sin(t*2.1)*s,vi=full*Math.sin(t*2.6)*30*s,lut=-strack*16,gup=glad*Math.abs(Math.sin(glad*9))*s;
+ c.save();if(blixt>0)c.filter=`brightness(${1+blixt*1.4})`;
+ const skal=1+and*.006-gup*.05;let y=Y0+HOJD-1-hopp*20;
+ for(let r=856;r>=0;r-=4){const h=Math.max(0,(810-r)/760),dx=(and*3+vi+lut)*h*h+full*Math.sin(t*2.6+h*4)*5*h*s;const hh=4*SK*skal;y-=hh;c.drawImage(mel,0,r,500,4,X0+(dx-40)*SK,y+(860-810)*SK*skal,500*SK,hh+.6)}
+ c.restore()};
+
+/* Spelet */
+const BANOR=[
+{namn:'Täby kyrkby',ort:[0],mal:7,tid:3.1,blir:{bbd:5,fel:4},ny:['bbd','fel'],text:'Orange valsedlar ska i urnan. Svep allt annat till vänster, i soptunnan.'},
+{namn:'Vallatorp och Ella gård',ort:[1,2],mal:8,tid:2.7,blir:{bbd:5,fel:3,sedel:4,router:1},ny:['sedel','router'],text:'Tusenlappar sveper du till höger, till Johannes. Varje sedel ger ett nytt plagg.'},
+{namn:'Karby och Gribbylund',ort:[3,4],mal:9,tid:2.45,blir:{bbd:5,fel:3,sedel:3.8,router:1,ligg:1},obs:7,ny:['sedel','ligg'],text:'Valobservatören är här. Håll fast sedeln med fingret tills han har gått, annars åker kläderna.'},
+{namn:'Täby centrum och Arninge',ort:[5,6],mal:10,tid:2.2,blir:{bbd:5,fel:3,sedel:3,ol:2.4,router:1,ligg:1},obs:8,tat:.62,ny:['ol'],text:'Ölen går till Johannes och ger dubbla poäng. För mycket gör honom fumlig.'},
+{namn:'Valnatten i Näsbypark',ort:[7,8,9],mal:13,tid:1.85,blir:{bbd:5,fel:3.5,sedel:3,ol:1.8,router:1,ligg:1},obs:6,tat:.55,ny:['bbd','sedel','ol'],text:'Allt på en gång och snabbast. Klarar du det här blir hela Täby orange.'}];
+const BILDER={bbd:'<use href="#p-bbd"/>',sedel:'<use href="#p-sedel"/>',ol:'<use href="#p-ol"/>',router:'<use href="#p-router"/>',ligg:'<use href="#p-ligg"/>'};
+const ny=t=>t==='fel'?valsedel(...SED[Math.floor(Math.random()*SED.length)]):BILDER[t];
+const slump=a=>a[Math.floor(Math.random()*a.length)],PLAGG=10,MAXFEL=3,NS='http://www.w3.org/2000/svg',fall=$('fall');
+let bana=0,roster=0,start=0,fel=0,poang=0,basta=0,startPoang=0,igang=false,saker=[],spawn=0,sedanRatt=0,obsT=0,obsV=9,dubbel=0,tapp=0,drag=null,vann=false,klarT=0;
+try{basta=+localStorage.getItem('bbd-basta')||0}catch{}
+let spel=[];const spela=(in_,rut,klar)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=`<svg x="-50" y="-50" width="100" height="100" viewBox="0 0 100 100">${in_}</svg>`;fall.append(g);spel.push({g,rut,klar,t:0})};
+const spelsteg=dt=>{spel=spel.filter(a=>{a.t+=dt;const R=a.rut,sl=R[R.length-1];if(a.t>=sl[0]){a.g.remove();a.klar?.();return false}let i=0;while(a.t>=R[i+1][0])i++;const A=R[i],B=R[i+1];let k=(a.t-A[0])/(B[0]-A[0]);k=k*k*(3-2*k);const v=j=>A[j]+(B[j]-A[j])*k;a.g.setAttribute('transform',`translate(${v(1)} ${v(2)}) rotate(${v(3)}) scale(${v(4)})`);return true})};
+let pratT=0;const prata=(t,d=1.9)=>{$('pt').textContent=t;$('prat').setAttribute('opacity',1);pratT=d};
+/* Ljud */
+let ac=null,ljud=true;const ton=(...n)=>{if(!ljud)return;try{ac??=new AudioContext();n.forEach(([f,d,t=0,typ='triangle'])=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=typ;o.frequency.value=f;g.gain.setValueAtTime(.09,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)})}catch{}};
+const L={ratt:()=>ton([523,.12],[784,.18,.08]),slang:()=>ton([220,.12]),kassa:()=>ton([988,.08],[1319,.25,.07]),ol:()=>ton([330,.1],[294,.1,.1],[262,.16,.2]),fel:()=>ton([160,.28,0,'sawtooth']),obs:()=>ton([440,.12,0,'square'],[440,.12,.18,'square']),fest:()=>ton([523,.14],[659,.14,.13],[784,.14,.26],[1047,.4,.39])};
+const nyNiva=n=>{n=Math.max(0,Math.min(PLAGG,n));if(n!==niva){niva=n;blixt=1}};
+const ge=n=>{poang+=n*(dubbel>0?2:1);$('po').textContent=poang};
+const PLAGGTEXT=['','Sandaler! Nu är jag folklig.','Jackan låg i ett kuvert.','Skor. Vilken lyx.','Byxor utan yxficka.','Kalla mig herr ordförande.','Jag ser inga mutor.','Guldskor. Diskret.','Pälsen? En gåva.','Kronan har sex antenner.','Kung är också ett yrke.'];
+const HEJA=['Tack för rösten!','Rätt person röstade rätt.','Mitt wifi når dig nu.','Täby laggar inte efter.'];
+const PA=['Det där var ett lån av en vän.','Vilka pengar?','Jag håller den åt en kompis.'];
+const hud=()=>{const b=BANOR[bana],k=Math.min(1,roster/b.mal);let gjort=0,alla=0;BANOR.forEach((x,i)=>{alla+=x.mal;gjort+=i<bana?x.mal:i===bana?Math.min(roster,x.mal):0});
+ $('proc').textContent=(vann?100:Math.min(99,Math.round(8+92*gjort/alla)))+' %';$('proc').setAttribute('font-size',vann?22:25);$('bar').setAttribute('width',176*k);$('hudt').textContent=`Bana ${bana+1}: ${b.namn.length>19?b.ort.length>2?'Valnatten':b.namn.split(' och ')[0]:b.namn}`;$('peng').textContent=mutor;$('po').textContent=poang};
+const felUrna=(t,g)=>{fel++;const n=document.createElementNS(NS,'g');n.innerHTML=`<svg x="-50" y="-50" width="100" height="100" viewBox="0 0 100 100">${g}</svg>`;n.setAttribute('transform',`translate(${140+fel*11+(fel%2)*8} ${604-fel*15}) rotate(${[0,-22,18,-34,26][fel]}) scale(.42)`);$('hog').append(n);
+ L.fel();if(t==='fel'){roster=Math.max(0,roster-1);prata('Fel parti! Nu laggar det.')}else prata(t==='sedel'?'Mina pengar! Inte där!':t==='ol'?'Ölen är inte röstberättigad!':'Urnan är ingen soptunna!');hud();if(fel>=MAXFEL)slut(false)};
+/* Var hamnar saken? v = soptunna, n = urna, h = Johannes */
+const skicka=(o,vart)=>{if(!igang||o.borta)return;o.borta=true;saker=saker.filter(x=>x!==o);if(drag&&drag.o===o)drag=null;const {t,x,y,b}=o;o.g.remove();
+ if(vart==='n')return spela(b,[[0,x,y,0,.62],[.18,159,Math.max(y,560),0,.55],[.32,159,612,0,.3]],()=>{if(t==='bbd'){roster++;glad=1;ge(100);L.ratt();if(roster%3===1)prata(slump(HEJA));hud();if(roster>=BANOR[bana].mal)slut(true)}else felUrna(t,b)});
+ if(vart==='v')return spela(b,[[0,x,y,0,.62],[.3,52,606,-200,.28]],()=>{if(t==='bbd'){L.fel();roster=Math.max(0,roster-1);prata('Den där var ju till mig!');hud()}else if(t==='sedel'){L.fel();prata('Slängde du pengar?!')}else if(t==='ol'){L.fel();prata('Ölen! Nej!')}else{L.slang();ge(50);if(t==='ligg')prata('Där rök ett liggunderlag.')}});
+ const fram=[[0,x,y,0,.62],[.22,222,486,0,.42]];
+ if(t==='bbd'||t==='fel'||t==='router'||t==='ligg')return spela(b,[...fram,[.4,222,480,0,.42],[.8,159,330,200,.6]],()=>{prata(t==='bbd'?'Rösten ska i urnan!':t==='ligg'?'Mitt! Nej, släng det.':'Nej tack.');lagg(t,b,330)});
+ if(full>.75&&++tapp%2){return spela(b,[...fram,[.5,200,440,160,.5],[.8,159,330,300,.6]],()=>{prata('Hoppsan.');lagg(t,b,330)})}
+ if(t==='sedel'){if(obsT>0){hopp=1;L.obs();mutor=0;nyNiva(0);prata(slump(PA),2.4);hud();return spela(b,[...fram,[.7,120,560,300,.3]])}
+  const v=bana;return spela(b,[...fram,[.4,226,472,-14,.42],[.7,300,502,30,.3],[.9,322,540,70,.02]],()=>{if(v!==bana||!igang&&!klarT)return;strack=.5;mutor=Math.min(PLAGG,mutor+1);ge(150);L.kassa();nyNiva(mutor);if(PLAGGTEXT[mutor])prata(PLAGGTEXT[mutor]);hud()})}
+ spela(b,[...fram,[.4,232,462,10,.46],[.65,277,428,100,.48],[1.1,277,427,116,.48],[1.45,170,470,-120,.4],[1.8,52,606,-420,.28]],()=>{full=Math.min(1,full+.42);dubbel=7;ge(100);L.ol();prata(full>.75?'Jag är helt nykter.':'Dubbla poäng!')})};
+const lagg=(t,b,y=70)=>{if(!igang)return;const g=document.createElementNS(NS,'g');g.dataset.t=t;g.innerHTML=`<svg x="-50" y="-50" width="100" height="100" viewBox="0 0 100 100">${b}</svg>`;fall.append(g);const o={t,b,g,x:159,y,x0:159+(Math.random()-.5)*50,f:Math.random()*6,hall:false,alder:0};saker.push(o)};
+const spawna=()=>{const b=BANOR[bana].blir;let t;if(sedanRatt>=3)t='bbd';else{let s=Math.random()*Object.values(b).reduce((a,x)=>a+x,0);for(const k in b){t=k;if((s-=b[k])<0)break}}if(t==='sedel'&&mutor>=PLAGG)t='bbd';sedanRatt=t==='bbd'?0:sedanRatt+1;lagg(t,ny(t))};
+const rensa=()=>{saker.forEach(o=>o.g.remove());saker=[];spel.forEach(a=>a.g.remove());spel=[];drag=null;$('hog').innerHTML=''};
+/* Rutor */
+const ruta=(h,p,k,f,ny_=[])=>{$('rh').textContent=h;$('rp').textContent=p;$('rk').textContent=k;$('ny').innerHTML=ny_.map(t=>`<svg viewBox="0 0 100 100" aria-hidden="true">${t==='fel'?valsedel(...SED[0]):BILDER[t]}</svg>`).join('');$('rk').onclick=f;$('prat').setAttribute('opacity',0);pratT=0;$('ruta').hidden=false};
+const intro=()=>{const b=BANOR[bana];rensa();roster=0;fel=0;obsT=0;hud();ruta(`Bana ${bana+1}: ${b.namn}`,b.text,'Kör',kor,b.ny)};
+const kor=()=>{start=mutor;startPoang=poang;spawn=.3;sedanRatt=2;obsV=3.5;full=Math.min(full,.2);dubbel=0;igang=true;$('ruta').hidden=true;$('scen').focus({preventScroll:true});ton([660,.1])};
+const slut=ok=>{igang=false;saker.forEach(o=>o.g.remove());saker=[];drag=null;klarT=1;
+ if(!ok){setTimeout(()=>{klarT=0;ruta('Urnan svämmar över','Valet i '+BANOR[bana].namn+' ogiltigförklaras. Johannes överklagar redan.','Räkna om rösterna',()=>{mutor=start;nyNiva(start);poang=startPoang;intro()})},900);return}
+ L.fest();glad=1;if(bana<BANOR.length-1){prata(BANOR[bana].namn.split(' och ')[0].replace('Valnatten i ','')+' är uppkopplat!',2);setTimeout(()=>{klarT=0;bana++;intro()},1900);return}
+ vann=true;hud();mutor=PLAGG;nyNiva(PLAGG);prata('Täby är uppkopplat!',3);const rek=poang>basta;basta=Math.max(basta,poang);try{localStorage.setItem('bbd-basta',basta)}catch{}
+ setTimeout(()=>{klarT=0;$('prat').setAttribute('opacity',0);pratT=0;ruta('Kung av Täby',`Täby är uppkopplat. Motståndet är nedkopplat. ${poang} poäng${rek?', nytt rekord!':'. Rekord: '+basta+'.'}`,'Spela igen',()=>{vann=false;bana=0;poang=0;mutor=0;nyNiva(0);full=0;intro()})},2600)};
+/* Styrning */
+const lagst=()=>saker.reduce((a,o)=>!a||o.y>a.y?o:a,null);
+const styr=v=>{const o=lagst();if(o)skicka(o,v)};
+$('kv').onclick=()=>styr('v');$('kn').onclick=()=>styr('n');$('kh').onclick=()=>styr('h');
+let hallT=false;
+addEventListener('keydown',e=>{if(!igang||e.target.closest?.('button')&&(e.key===' '||e.key==='Enter'))return;const v={ArrowLeft:'v',ArrowDown:'n',ArrowRight:'h'}[e.key];if(v){e.preventDefault();if(!e.repeat)styr(v)}else if(e.key===' '){e.preventDefault();hallT=true}});
+addEventListener('keyup',e=>{if(e.key===' ')hallT=false});addEventListener('blur',()=>hallT=false);
+const sc=$('scen'),pos=e=>{const r=sc.getBoundingClientRect();return[(e.clientX-r.left)*400/r.width,(e.clientY-r.top)*720/r.height]};
+sc.onpointerdown=e=>{if(!igang||e.target.closest('button,a'))return;const [x,y]=pos(e);let o=saker.find(o=>Math.hypot(o.x-x,o.y-y)<52)||lagst();if(!o)return;sc.setPointerCapture(e.pointerId);drag={o,x0:x,y0:y,ox:o.x,oy:o.y,x,y}};
+sc.onpointermove=e=>{if(!drag)return;[drag.x,drag.y]=pos(e);drag.o.x=drag.ox+drag.x-drag.x0;drag.o.y=Math.max(70,drag.oy+drag.y-drag.y0)};
+sc.onpointerup=()=>{if(!drag)return;const {o,x,y,x0,y0}=drag,dx=x-x0,dy=y-y0;drag=null;if(o.x>228&&dx>0||dx>38&&dx>Math.abs(dy)*.8)skicka(o,'h');else if(o.x<92&&dx<0||dx<-38&&-dx>Math.abs(dy)*.8)skicka(o,'v');else if(dy>45)skicka(o,'n')};
+sc.onpointercancel=()=>{drag=null};
+/* Helskärm och ljud */
+const sp=$('spel'),hel=pa=>{sp.classList.toggle('full',pa);$('hel').setAttribute('aria-pressed',pa);$('hel').setAttribute('aria-label',pa?'Stäng helskärm':'Helskärm');$('help').setAttribute('d',pa?'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5':'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5')};
+$('hel').onclick=()=>{const pa=!sp.classList.contains('full');hel(pa);if(pa)sp.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)hel(false)});
+$('ljud').onclick=()=>{ljud=!ljud;$('ljud').setAttribute('aria-pressed',ljud);$('ljp').setAttribute('d',ljud?'M17 9q2 3 0 6':'M17 9l5 6M22 9l-5 6')};
+/* Slinga */
+let sist=0;const slinga=ts=>{const dt=Math.min(.05,(ts-sist)/1000||0);sist=ts;const t=ts/1000,B=BANOR[bana];
+ blixt=Math.max(0,blixt-dt*2.5);strack=Math.max(0,strack-dt*1.6);full=Math.max(0,full-dt*.06);hopp=Math.max(0,hopp-dt*3);glad=Math.max(0,glad-dt*1.1);dubbel=Math.max(0,dubbel-dt);
+ if(pratT>0&&(pratT-=dt)<=0)$('prat').setAttribute('opacity',0);
+ spelsteg(dt);
+ if(igang){
+  if(B.obs){if(obsT>0){if((obsT-=dt)<=0)obsV=B.obs*(.7+Math.random()*.6)}else if((obsV-=dt)<=0){obsT=2.6;L.obs();if(!pratT||pratT<.4)prata('Han tittar. Göm sedlarna!',1.4)}}
+  spawn-=dt;const l=lagst(),hogst=saker.reduce((a,o)=>Math.min(a,o.y),999);
+  if(spawn<=0&&(saker.length===0||B.tat&&saker.length<2&&hogst>70+520*B.tat)){spawna();spawn=.28}
+  for(const o of [...saker]){o.alder+=dt;const h=drag&&drag.o===o,kv=hallT&&o===l;if(!h){if(!kv)o.y+=520/B.tid*dt;const m=o.x0+(159-o.x0)*Math.min(1,(o.y-70)/420)+Math.sin(t*3+o.f)*(4+full*14);o.x+=(m-o.x)*Math.min(1,dt*9)}
+   if(o.y>=588&&!h)skicka(o,'n')}
+ }
+ for(const o of saker){const z=.66*Math.min(1,.4+o.alder*4)*(drag&&drag.o===o?1.12:1);o.g.setAttribute('transform',`translate(${o.x} ${o.y}) rotate(${Math.sin(t*2.4+o.f)*9}) scale(${z})`)}
+ $('obs').style.transform=obsT>0&&igang?'none':'translateY(130px)';
+ ORT.forEach((_,i)=>{const bi=BANOR.findIndex(b=>b.ort.includes(i)),k=BANOR[bi].ort.indexOf(i),n=BANOR[bi].ort.length;let g=vann?1:bi<bana?1:bi>bana?0:Math.max(0,Math.min(1,roster/BANOR[bi].mal*n-k));const mal=vann?135:g?26+g*(i?38:34):i?0:22;rad[i]+=(mal-rad[i])*Math.min(1,dt*3);ring[i].setAttribute('r',Math.max(0,rad[i]+(rad[i]>4?Math.sin(t*3+i)*1.5:0)));wf[i].setAttribute('transform',`translate(${ORT[i][1]} ${ORT[i][2]-2}) scale(${Math.min(1,rad[i]/50)*(1+Math.sin(t*3+i)*.05)})`)});
+ rita(t);requestAnimationFrame(slinga)};
+ruta('Täby behöver uppkoppling','Gör hela kartan orange. Svep vänster för soptunnan, höger för Johannes och nedåt för urnan.','Starta valrörelsen',()=>intro(),['bbd','sedel','ol']);hud();
+requestAnimationFrame(slinga);
+}
+</script>
+</body>
+</html>
