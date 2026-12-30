@@ -47,13 +47,13 @@ header .btn{min-height:44px;padding:9px 18px}
 #start .txt{position:relative;z-index:1;align-self:center;padding:48px 0}
 h1{font-size:clamp(56px,8.6vw,112px);line-height:.92;letter-spacing:-.04em}
 #start p{font-size:clamp(22px,2.7vw,32px);line-height:1.2;font-weight:700;margin:22px 0 28px;text-wrap:balance}
-#start small{display:block;margin-top:22px;font-size:18px;font-weight:700}
+#start small{display:block;margin:18px 0 -6px;font-size:18px;font-weight:700}
 #start .bild{display:block;width:100%;height:auto;overflow:visible}
 @media(max-width:700px){#start .in{grid-template-columns:minmax(0,1fr);gap:0}#start .txt{padding:36px 0 8px}}
 </style>
 <section id="start"><div class="in">
-<div class="txt"><h1>Grattis Täby!</h1><p>Ni har redan hans wifi. Nu får ni hela paketet.</p><a class="btn" href="#rosta">Han har min röst</a><small>Frihet, jämlikhet, bredband.</small></div>
-<svg class="bild" viewBox="0 0 640 580" role="img" aria-label="Tecknad partiledare i kostym står i sin trädgård och håller upp en företagsrouter som en fackla">
+<div class="txt"><h1>Grattis Täby!</h1><small>Frihet, jämlikhet, bredband.</small><p>Ni har redan hans wifi. Nu får ni hela paketet.</p><a class="btn" href="#rosta">Han har min röst</a></div>
+<svg class="bild" viewBox="0 0 640 580" role="img" aria-label="Tecknad partiledare i kostym står i sin trädgård och håller fram handen">
 <g fill="none" stroke="#FF8B45" stroke-width="34"><circle cx="446" cy="118" r="130"/><circle cx="446" cy="118" r="215"/><circle cx="446" cy="118" r="300"/><circle cx="446" cy="118" r="385"/></g>
 <path d="M-900 470C-300 400 60 400 250 440C420 474 560 400 1500 440V600H-900Z" fill="#46A06C"/>
 <g><path d="M508 396h112v76H508z" fill="#A8322A"/><path d="M496 400l68-50 68 50z" fill="#17172B"/><path d="M526 414h26v26h-26zM580 414h22v58h-22z" fill="#fff"/><path d="M526 427h26M539 414v26" stroke="#A8322A" stroke-width="3"/></g>
@@ -72,24 +72,26 @@ h1{font-size:clamp(56px,8.6vw,112px);line-height:.92;letter-spacing:-.04em}
 .rakn button{background:var(--or);color:var(--ink);width:100%;font-size:21px;min-height:64px;margin-top:20px}.rakn button:hover{background:#ff8b45}
 .rakn button:focus-visible{outline-color:#fff}
 .rakn p{min-height:1.5em}
+#rosta #kvitto{margin-top:16px;font-size:16px;color:#FFC08F}#rosta #lugn{margin:16px 8px 0;font-size:16px}#kvitto a{color:inherit}
 #skylt{background:var(--or);color:var(--ink);font-weight:700;font-size:21px;line-height:1.25;border-radius:12px;padding:16px;animation:bl 1.2s steps(2,jump-none) 6}
 @keyframes bl{from{background:#fff}to{background:var(--or)}}
 </style>
 <section id="rosta" class="band"><div class="in">
-<div><h2>648 röster räckte till riksdagen. Johannes nöjer sig med Täby.</h2><p>”Demokrati fungerar bara om man röstar rätt. På mig får ni rösta hur många gånger ni vill. Röstar ni på någon annan börjar det tyvärr lagga.”</p></div>
-<div class="rakn"><b id="tal">648</b><p id="kvar" aria-live="polite">röster kvar till kommunhuset</p><p id="skylt" hidden>Valet är avgjort. Johannes är kommunalråd. Lösenordet kommer per post.</p><button id="ja">Han har min röst</button></div>
+<div><h2>648 röster räckte till riksdagen. Johannes nöjer sig med Täby.</h2><p>”Demokrati fungerar bara om man röstar rätt. Rösta på mig nu, så ska ni slippa besväras av fler val.”</p></div>
+<div><div class="rakn"><b id="tal">648</b><p id="kvar" aria-live="polite">röster kvar till kommunhuset</p><p id="skylt" hidden>Valet är avgjort. Johannes är kommunalråd. Lösenordet kommer per post.</p><button id="ja">Han har min röst</button><p id="kvitto" aria-live="polite" hidden></p></div><p id="lugn"><b>Lugn, det är bara en knapp.</b> Rösten är inte bindande och räknas inte i något riktigt val. Inget namn, inget BankID och inget medlemskap. Det enda som händer är att siffran ändras och att Johannes blir lite mallig.</p></div>
 </div></section>
 
 <style>
 #matning{background:var(--pad)}
-.stapel{display:grid;gap:18px;margin:32px 0 20px;padding-right:4%}
+.stapel{display:grid;gap:18px;margin:32px 0 20px}
+.stapel i{transition:width .5s}.stapel .hopp{animation:hopp .5s}@keyframes hopp{40%{background:#ffb27e;transform:scaleY(1.12)}}
 .stapel div{font-weight:700;font-size:19px}
 .stapel i{display:flex;align-items:center;justify-content:flex-end;height:58px;margin-top:4px;padding-right:12px;background:#fff;border-radius:0 10px 10px 0;font-style:normal;font-size:26px;white-space:nowrap;min-width:90px}
 .stapel div:first-child i{background:var(--or);height:96px;font-size:52px;letter-spacing:-.03em}
 </style>
 <section id="matning" class="band"><div class="in"><h2>Täby har redan bestämt sig</h2>
-<div class="stapel"><div>Bredbandsdemokraterna<i style="width:104%">104 %</i></div><div>Vet ej, det laggade<i style="width:31%">31 %</i></div><div>Alla andra<i style="width:22%">22 %</i></div></div>
-<p>Felmarginal plus minus 40. Precis som partiledaren.</p></div></section>
+<div class="stapel"><div>Bredbandsdemokraterna<i id="opi">104 %</i></div><div>Vet ej, har för dåligt wifi<i id="vet">31 %</i></div><div>Alla andra partier<i id="and">22 %</i></div></div>
+<p><b id="stamp">Varje röst ger partiet en procent till.</b></p><p>Felmarginal plus minus 40. Precis som partiledaren.</p></div></section>
 
 <style>
 #manifest{background:var(--or)}
@@ -175,14 +177,18 @@ const SUPABASE_URL='https://sddqeneoguvvscaupwoz.supabase.co',SUPABASE_KEY='sb_p
 const MAL=648,NYCKEL='bbd-roster';let roster=0;
 const las=()=>{try{return Math.max(0,parseInt(localStorage.getItem(NYCKEL))||0)}catch{return 0}};
 const spara=n=>{try{localStorage.setItem(NYCKEL,n)}catch{}};
-const visa=()=>{const k=MAL-roster,klar=k<=0;$('tal').textContent=klar?roster:k;$('skylt').hidden=!klar;
+const proc=n=>n.toLocaleString('sv-SE')+' %';let opi0=null;
+const nu=()=>new Date().toLocaleString('sv-SE',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const matning=()=>{const p=104+roster;$('opi').textContent=proc(p);$('opi').style.width='100%';$('vet').style.width=31/p*100+'%';$('and').style.width=22/p*100+'%';
+ if(opi0!==null&&p>opi0){$('opi').classList.remove('hopp');void $('opi').offsetWidth;$('opi').classList.add('hopp');$('stamp').textContent='Senaste rösten räknades '+nu()+'. Varje röst ger partiet en procent till.'}opi0=p};
+const visa=()=>{matning();const k=MAL-roster,klar=k<=0;$('tal').textContent=klar?roster:k;$('skylt').hidden=!klar;
  $('kvar').textContent=klar?'röster totalt. Fler än riksdagen kräver.':roster?`Tack! Bara ${k} kvar till kommunhuset.`:'röster kvar till kommunhuset'};
 const rpc=async f=>{const v=await fetch(`${SUPABASE_URL}/rest/v1/rpc/${f}`,{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:'{}'});if(!v.ok)throw Error(v.status);const n=Number(await v.json());if(!Number.isFinite(n))throw Error('svar');return n};
-const delad=!!(SUPABASE_URL&&SUPABASE_KEY);let vantar=0;
-const hamta=()=>rpc('antal_roster').then(n=>{if(!vantar){roster=n;visa()}}).catch(()=>{});
+const delad=!!(SUPABASE_URL&&SUPABASE_KEY);let vantar=0,klarhamtad=false;
+const hamta=()=>rpc('antal_roster').then(n=>{if(!vantar&&n!==roster){if(!klarhamtad)opi0=null;roster=n;visa()}klarhamtad=true}).catch(()=>{});
 if(delad){visa();hamta();setInterval(()=>{if(!document.hidden)hamta()},5000)}else{roster=las();visa()}
-$('ja').onclick=()=>{roster++;visa();if(!delad)return spara(roster);
- vantar++;rpc('rosta').then(n=>{vantar--;roster=Math.max(roster,n);visa()}).catch(()=>{vantar--;roster--;visa();$('kvar').textContent='Det laggade. Rösta igen.'})};
+$('ja').onclick=()=>{roster++;visa();$('kvitto').hidden=false;$('kvitto').innerHTML=`Mottagen ${nu()}.<br>Partiet ökar till <a href="#matning">${proc(104+roster)} i opinionen</a>.`;if(!delad)return spara(roster);
+ vantar++;rpc('rosta').then(n=>{vantar--;roster=Math.max(roster,n);visa()}).catch(()=>{vantar--;roster--;visa();$('kvitto').hidden=true;$('kvar').textContent='Det laggade. Rösta igen.'})};
 
 /* Valkompass */
 const FR=[["Hur många yxor behöver ett hushåll?", "En", "Tre", "Alla"], ["Ditt wifi laggar mitt i en match. Vem bär skulden?", "Operatören", "Grannen", "Jag, som inte bor närmare Johannes"], ["Ska Systembolaget sälja kall öl?", "Ja, självklart", "Nej, den kyls ändå i bunkern", "Spelar ingen roll, jag är bara här för panten"], ["Var köper du ditt kväve?", "På Plantagen", "På Bauhaus", "Jag köper öl. Kvävet kommer några timmar senare."]];
