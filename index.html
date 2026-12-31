@@ -173,7 +173,7 @@ html{scroll-padding-bottom:88px}footer{padding-bottom:calc(120px + env(safe-area
 <div class="stapel"><div>Bredbandsdemokraterna<i id="opi">104 %</i></div><div>Vet ej, har för dåligt wifi<i id="vet">31 %</i></div><div>Alla andra partier<i id="and">22 %</i></div></div>
 <p><b id="stamp">Varje röst ger partiet en procent till.</b></p><p>Felmarginal plus minus 40. Precis som partiledaren.</p><blockquote>Sluta räkna! Vi leder.</blockquote></div></div>
 </div></section>
-<div id="fast"><p id="fasts" role="status"></p><button id="ja2">Han har min röst</button><p><b id="fastn">648</b><span id="fastt">röster kvar</span></p></div>
+<div id="fast" class="bort"><p id="fasts" role="status"></p><button id="ja2">Han har min röst</button><p><b id="fastn">648</b><span id="fastt">röster kvar</span></p></div>
 
 <style>
 #engagera h2{margin-bottom:32px}.tre{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
@@ -279,7 +279,9 @@ const rostaNu=()=>{if(dagens()>=MAXR){$('kvitto').hidden=false;$('kvitto').textC
  satt(dagens()+1);epok++;roster++;visa();toppbild();fastsvar('');$('kvitto').hidden=false;$('kvitto').innerHTML=`Mottagen ${nu()}.<br>Partiet ökar till <a href="#matning">${proc(104+roster)} i opinionen</a>.`;if(!delad)return spara(roster);
  vantar++;rpc('rosta').then(n=>{vantar--;epok++;roster=Math.max(roster,n);visa();toppbild()}).catch(()=>{vantar--;epok++;satt(dagens()-1);roster--;visa();toppbild();$('kvitto').hidden=true;$('kvar').textContent='Det laggade. Rösta igen.';fastsvar('Det laggade. Rösta igen.')})};
 $('ja').onclick=$('ja2').onclick=rostaNu;
-new IntersectionObserver(([p])=>$('fast').classList.toggle('bort',p.isIntersecting)).observe($('rostruta'));
+/* Den fasta knappen göms medan toppen eller röstrutan syns */
+const syns=new Set(),vakt=new IntersectionObserver(l=>{l.forEach(p=>p.isIntersecting?syns.add(p.target):syns.delete(p.target));$('fast').classList.toggle('bort',syns.size>0)},{rootMargin:'-90px 0px 0px'});
+vakt.observe($('start'));vakt.observe($('rostruta'));
 
 /* Dela: mobilens meny, annars kopieras länken */
 const SAJT='https://bredbandsdemokraterna.se/';
