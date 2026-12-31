@@ -5,7 +5,11 @@
 <title>Valspelet</title>
 <meta name="claude:search" content="Skämtspel om det påhittade partiet Bredbandsdemokraterna i Täby. Spelaren sorterar fallande valsedlar, tusenlappar och öl till urnan, soptunnan eller partiledaren genom fem banor, medan kartan färgas orange av wifi. Tecknat sorteringsspel i arkadstil för mobil och dator, släkt med Tetris.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:type" content="website"><meta property="og:locale" content="sv_SE"><meta property="og:site_name" content="Bredbandsdemokraterna">
+<meta property="og:title" content="Gör hela Täby orange"><meta property="og:description" content="Fem banor, en valobservatör och noll moral."><meta property="og:url" content="https://bredbandsdemokraterna.se/spel/">
+<meta property="og:image" content="https://bredbandsdemokraterna.se/bilder/lank.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Johannes vid en talarstol">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
 <style>
 :root{--or:#FF6A13;--ink:#17172B;--pad:#DDE4EA}
@@ -15,18 +19,19 @@ body{margin:0;color-scheme:dark;background:var(--ink);color:#fff;font:500 17px/1
 h1,p{margin:0}
 button{font:inherit;font-weight:700;border:0;border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;touch-action:manipulation}
 button:hover{background:var(--pad)}:focus-visible{outline:3px solid #fff;outline-offset:2px}
-#spel{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px;background:var(--ink)}
+#spel{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom));background:var(--ink)}
 #spel>*{width:min(100%,calc((100dvh - 78px)*.5555))}
 #spel.full{position:fixed;inset:0;z-index:9;padding:max(6px,env(safe-area-inset-top,0px)) 6px max(6px,env(safe-area-inset-bottom,0px))}
 #scen{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:400/720;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 #scen>svg,#scen>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-.kn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kn button{min-height:52px;padding:4px}.kn button:nth-child(2){background:var(--or)}
-.ov{position:absolute;right:8px;top:9%;display:flex;flex-direction:column;gap:8px;z-index:2}.ov a,.ov button{width:44px;height:44px;padding:10px;border-radius:50%;background:var(--ink)}.ov svg{display:block;width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.kn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kn button{min-height:52px;padding:4px 2px;font-size:min(17px,4.2vw)}@media(max-height:620px){.kn button{font-size:14.5px}}.kn button:nth-child(2){background:var(--or)}
+.ov{position:absolute;left:8px;right:8px;top:calc(7.5% + 8px);display:flex;gap:8px;z-index:2;pointer-events:none}.ov>*{pointer-events:auto;flex:none}.ov>a{margin-right:auto}.ov a,.ov button{width:44px;height:44px;padding:10px;border-radius:50%;background:var(--ink)}.ov svg{display:block;width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .ov button[aria-pressed=true]{background:var(--or)}
-#ruta{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:12px;padding:31% 22px 0;background:linear-gradient(rgb(23 23 43/.95) 46%,rgb(23 23 43/0) 68%);cursor:default}
-#ruta[hidden]{display:none}#ruta h1{font-size:clamp(32px,9vw,44px);line-height:1;letter-spacing:-.03em;text-wrap:balance}#ruta p{font-size:18px;line-height:1.3;max-width:20em;text-wrap:balance}
-#ruta button{background:var(--or);min-height:58px;padding:10px 34px;font-size:21px}#ruta button:hover{background:#ff8b45}
-#ny{display:flex;gap:10px;justify-content:center}#ny svg{width:74px;height:74px;background:var(--pad);border-radius:16px;padding:7px}
+#scen{container-type:size}
+#ruta{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:calc(7.5cqh + 60px) 5cqw 0;background:linear-gradient(rgb(23 23 43/.95),rgb(23 23 43/.95)) top/100% var(--slut,60%) no-repeat,linear-gradient(rgb(23 23 43/.95),rgb(23 23 43/0)) 0 var(--slut,60%)/100% 9cqh no-repeat;cursor:default}
+#ruta[hidden]{display:none}#ruta h1{font-size:clamp(25px,min(9.4cqw,5.4cqh),46px);line-height:1.02;letter-spacing:-.03em;text-wrap:balance;margin-top:1.8cqh}#ruta p{font-size:clamp(16px,min(5cqw,2.8cqh),21px);line-height:1.32;max-width:20em;text-wrap:balance;margin-top:1.4cqh}
+#ruta .rk{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:2cqh}#ruta button{background:var(--or);min-height:52px;padding:8px clamp(14px,6cqw,28px);font-size:clamp(17px,5.6cqw,20px)}#ruta button:hover{background:#ff8b45}#ruta #rd{background:#fff;padding:8px 22px}#ruta #rd:hover{background:var(--pad)}#rd[hidden]{display:none}#ruta #rs{font-size:16px;font-weight:700;margin-top:6px}#rs:empty{display:none}
+#ny{display:flex;gap:10px;justify-content:center}#ny svg{width:clamp(50px,9.4cqh,74px);height:clamp(50px,9.4cqh,74px);background:var(--pad);border-radius:16px;padding:6px}
 </style>
 </head>
 <body>
@@ -78,7 +83,7 @@ button:hover{background:var(--pad)}:focus-visible{outline:3px solid #fff;outline
 <svg viewBox="0 0 400 720" preserveAspectRatio="none" id="fram" aria-hidden="true"><g id="prat" opacity="0" style="transition:opacity .2s"><path d="M34 344H262Q272 344 272 354V392Q272 402 262 402H254L276 420 226 402H34Q24 402 24 392V354Q24 344 34 344Z" fill="#fff" stroke="#2A1712" stroke-width="2.5" stroke-linejoin="round"/><text id="pt" x="148" y="379" font-size="17" font-weight="700" text-anchor="middle" fill="#17172B"></text></g><g id="fall"></g></svg>
 
 <div class="ov"><a href="../index.html" aria-label="Till partiets sajt"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4Z"/></svg></a><button id="hel" aria-label="Helskärm" aria-pressed="false"><svg viewBox="0 0 24 24"><path id="help" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="ljud" aria-label="Ljud" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9Z"/><path id="ljp" d="M17 9q2 3 0 6"/></svg></button></div>
-<div id="ruta" aria-live="polite"><div id="ny"></div><h1 id="rh"></h1><p id="rp"></p><button id="rk"></button></div>
+<div id="ruta" aria-live="polite"><div id="ny"></div><h1 id="rh"></h1><p id="rp"></p><div class="rk"><button id="rk"></button><button id="rd" hidden>Dela</button></div><p id="rs" role="status"></p></div>
 </div>
 <div class="kn"><button id="kv">Släng</button><button id="kn">Urnan</button><button id="kh">Johannes</button></div></div>
 <script>
@@ -147,14 +152,21 @@ const lagg=(t,b,y=70)=>{if(!igang)return;const g=document.createElementNS(NS,'g'
 const spawna=()=>{const b=BANOR[bana].blir;let t;if(sedanRatt>=3)t='bbd';else{let s=Math.random()*Object.values(b).reduce((a,x)=>a+x,0);for(const k in b){t=k;if((s-=b[k])<0)break}}if(t==='sedel'&&mutor>=PLAGG)t='bbd';sedanRatt=t==='bbd'?0:sedanRatt+1;lagg(t,ny(t))};
 const rensa=()=>{saker.forEach(o=>o.g.remove());saker=[];spel.forEach(a=>a.g.remove());spel=[];drag=null;$('hog').innerHTML=''};
 /* Rutor */
-const ruta=(h,p,k,f,ny_=[])=>{$('rh').textContent=h;$('rp').textContent=p;$('rk').textContent=k;$('ny').innerHTML=ny_.map(t=>`<svg viewBox="0 0 100 100" aria-hidden="true">${t==='fel'?valsedel(...SED[0]):BILDER[t]}</svg>`).join('');$('rk').onclick=f;$('prat').setAttribute('opacity',0);pratT=0;$('ruta').hidden=false};
+/* Dela: mobilens meny, annars kopieras länken */
+const LANK='https://bredbandsdemokraterna.se/spel/';
+const kopiera=async u=>{try{await navigator.clipboard.writeText(u);return true}catch{const t=document.createElement('textarea');t.value=u;t.style.cssText='position:fixed;top:0;opacity:0';$('spel').append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();return ok}};
+$('rd').onclick=async()=>{$('rs').textContent='';if(navigator.share){try{await navigator.share({text:`Slå mina ${poang.toLocaleString('sv-SE')} poäng.`,url:LANK});return}catch(e){if(e.name==='AbortError')return}}$('rs').textContent=await kopiera(LANK)?'Länken är kopierad.':LANK;golv()};
+/* Den mörka plattan slutar strax under knapparna, så att texten alltid har lugn bakgrund */
+const golv=()=>{const r=$('ruta');if(r.hidden)return;r.style.setProperty('--slut',Math.round(r.querySelector('#rs').getBoundingClientRect().bottom||r.querySelector('.rk').getBoundingClientRect().bottom)-Math.round(r.getBoundingClientRect().top)+14+'px')};
+new ResizeObserver(golv).observe($('scen'));document.fonts?.ready.then(golv);
+const ruta=(h,p,k,f,ny_=[],delb=false)=>{$('rd').hidden=!(delb&&poang>0);$('rs').textContent='';$('rh').textContent=h;$('rp').textContent=p;$('rk').textContent=k;$('ny').innerHTML=ny_.map(t=>`<svg viewBox="0 0 100 100" aria-hidden="true">${t==='fel'?valsedel(...SED[0]):BILDER[t]}</svg>`).join('');$('rk').onclick=f;$('prat').setAttribute('opacity',0);pratT=0;$('ruta').hidden=false;golv()};
 const intro=()=>{const b=BANOR[bana];rensa();roster=0;fel=0;obsT=0;hud();ruta(`Bana ${bana+1}: ${b.namn}`,b.text,'Kör',kor,b.ny)};
 const kor=()=>{start=mutor;startPoang=poang;spawn=.3;sedanRatt=2;obsV=3.5;full=Math.min(full,.2);dubbel=0;igang=true;$('ruta').hidden=true;$('scen').focus({preventScroll:true});ton([660,.1])};
 const slut=ok=>{igang=false;saker.forEach(o=>o.g.remove());saker=[];drag=null;klarT=1;
- if(!ok){setTimeout(()=>{klarT=0;ruta('Urnan svämmar över','Valet i '+BANOR[bana].namn+' ogiltigförklaras. Johannes överklagar redan.','Räkna om rösterna',()=>{mutor=start;nyNiva(start);poang=startPoang;intro()})},900);return}
+ if(!ok){setTimeout(()=>{klarT=0;ruta('Urnan svämmar över','Valet i '+BANOR[bana].namn+' ogiltigförklaras. Johannes överklagar redan.','Räkna om rösterna',()=>{mutor=start;nyNiva(start);poang=startPoang;intro()},[],true)},900);return}
  L.fest();glad=1;if(bana<BANOR.length-1){prata(BANOR[bana].namn.split(' och ')[0].replace('Valnatten i ','')+' är uppkopplat!',2);setTimeout(()=>{klarT=0;bana++;intro()},1900);return}
  vann=true;hud();mutor=PLAGG;nyNiva(PLAGG);prata('Täby är uppkopplat!',3);const rek=poang>basta;basta=Math.max(basta,poang);try{localStorage.setItem('bbd-basta',basta)}catch{}
- setTimeout(()=>{klarT=0;$('prat').setAttribute('opacity',0);pratT=0;ruta('Kung av Täby',`Täby är uppkopplat. Motståndet är nedkopplat. ${poang} poäng${rek?', nytt rekord!':'. Rekord: '+basta+'.'}`,'Spela igen',()=>{vann=false;bana=0;poang=0;mutor=0;nyNiva(0);full=0;intro()})},2600)};
+ setTimeout(()=>{klarT=0;$('prat').setAttribute('opacity',0);pratT=0;ruta('Kung av Täby',`Täby är uppkopplat. Motståndet är nedkopplat. ${poang} poäng${rek?', nytt rekord!':'. Rekord: '+basta+'.'}`,'Spela igen',()=>{vann=false;bana=0;poang=0;mutor=0;nyNiva(0);full=0;intro()},[],true)},2600)};
 /* Styrning */
 const lagst=()=>saker.reduce((a,o)=>!a||o.y>a.y?o:a,null);
 const styr=v=>{const o=lagst();if(o)skicka(o,v)};

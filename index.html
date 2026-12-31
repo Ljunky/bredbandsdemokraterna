@@ -3,20 +3,26 @@
 <head>
 <meta charset="utf-8">
 <title>Bredbandsdemokraterna</title>
-<meta name="claude:search" content="Skämtsajt för det påhittade partiet Bredbandsdemokraterna i Täby. Besökaren kan rösta och se en nedräkning från 648, göra en valkompass, testa sitt nät och spela ett valspel där valsedlar, tusenlappar och öl sorteras. Orange, vit och mörkblå valsajt med en blomma av wifistreck som logotyp. Partisatir, parodi, valaffisch.">
+<meta name="claude:search" content="Skämtsajt för det påhittade partiet Bredbandsdemokraterna i Täby, byggd som en partisida med nyheter, vallöften, opinionsmätning, quiz om bunkrar, valkompass och spel. Orange, vit och mörkblå. Partisatir, parodi.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:type" content="website"><meta property="og:locale" content="sv_SE"><meta property="og:site_name" content="Bredbandsdemokraterna">
+<meta property="og:title" content="Johannes är redo att bli kommunalråd"><meta property="og:description" content="Ingen har frågat."><meta property="og:url" content="https://bredbandsdemokraterna.se/">
+<meta property="og:image" content="https://bredbandsdemokraterna.se/bilder/lank.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Johannes vid en talarstol">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
 <style>
-:root{--or:#FF6A13;--ink:#17172B;--pad:#DDE4EA;--gr:#2F7D4F}
+:root{--ljus:#F6F7F9;--linje:#CBD3DB;--or:#FF6A13;--ink:#17172B;--pad:#DDE4EA;--gr:#2F7D4F;--sid:max(5vw,16px,env(safe-area-inset-left),env(safe-area-inset-right));--hus:max(4vw,16px,env(safe-area-inset-left),env(safe-area-inset-right))}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top))}
 body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:500 17px/1.5 'Familjen Grotesk',system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(48px,7vw,88px) max(5vw,16px)}
+.band{padding:clamp(48px,7vw,88px) var(--sid)}
 .in{max-width:1120px;margin:auto}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
 h2{font-size:clamp(34px,5.4vw,52px)}
+blockquote{margin:0;font-size:clamp(24px,2.9vw,33px);line-height:1.18;font-weight:700;letter-spacing:-.015em}
+blockquote::before{content:"”";display:block;color:var(--or);font-size:92px;line-height:.8;height:44px}
 button,.btn{font:inherit;font-weight:700;min-height:48px;padding:12px 22px;border:0;border-radius:12px;background:var(--ink);color:#fff;cursor:pointer;text-decoration:none;display:inline-block;touch-action:manipulation}
 button:hover,.btn:hover{background:#2c2c4a}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -27,88 +33,99 @@ button:hover,.btn:hover{background:#2c2c4a}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="blom" viewBox="60 40 280 345"><g fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round"><path d="M90.4 110.4A155 155 0 0 1 309.6 110.4M122.2 142.2A110 110 0 0 1 277.8 142.2M154 174A65 65 0 0 1 246 174"/><path d="M200 225V368" stroke-width="18"/></g><g fill="currentColor"><circle cx="200" cy="220" r="23"/><path d="M200 358C200 306 240 280 304 280C304 332 264 358 200 358ZM200 358C200 306 160 280 96 280C96 332 136 358 200 358Z"/></g></symbol></svg>
 
 <style>
-header{position:sticky;top:0;z-index:5;background:#fff;padding:10px max(5vw,16px)}
-header .in{display:flex;align-items:center;gap:20px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--linje);padding:env(safe-area-inset-top) var(--hus) 0}
+header .in{display:flex;align-items:center;gap:22px;min-height:72px;max-width:1280px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--ink);text-decoration:none;margin-right:auto}
-.logo svg{width:32px;height:40px;color:var(--or)}
-nav{display:flex;gap:20px}nav a{color:var(--ink);text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
-header .btn{min-height:44px;padding:9px 18px}
-@media(max-width:820px){nav{display:none}}
+.logo svg{flex:none;width:32px;height:40px;color:var(--or)}
+#meny{display:flex;align-items:center;gap:22px}#meny>a,#sprak>button{font:inherit;font-weight:500;font-size:16px;color:var(--ink);background:none;text-decoration:none;padding:12px 0;min-height:44px;white-space:nowrap}#meny>a:hover,#sprak>button:hover{text-decoration:underline;text-underline-offset:5px}
+#sprak{position:relative}#sprak ul{list-style:none;margin:0;padding:8px;position:absolute;right:0;top:100%;min-width:200px;background:#fff;border:1px solid var(--linje);border-radius:12px;box-shadow:0 12px 30px rgb(23 23 43/.14)}#sprak ul[hidden]{display:none}#sprak li button{width:100%;text-align:left;background:none;color:var(--ink);font-weight:500}#sprak li button:hover{background:var(--ljus)}#sprak li button[aria-checked=true]::after{content:" ✓";color:#C2410C}
+header .btn{min-height:44px;padding:9px 18px;font-size:16px;white-space:nowrap}.or{background:var(--or)!important;color:var(--ink)!important}.or:hover{background:#ff8b45!important}
+#oppna{display:none;background:none;color:var(--ink);padding:8px 0 8px 8px;min-height:44px;align-items:center;gap:8px}#oppna:hover{background:none}#oppna svg{width:26px;height:26px}
+@media(max-width:1060px){#oppna{display:flex}#meny{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid var(--linje);padding:8px max(4vw,16px) 18px;max-height:calc(100vh - 72px);overflow:auto}#meny.pa{display:flex}#meny>a,#sprak>button{font-size:21px;font-weight:700;padding:14px 0;border-bottom:1px solid var(--linje);width:100%;text-align:left;border-radius:0}#sprak ul{position:static;border:0;box-shadow:none;padding:4px 0 0}#sprak li button{font-size:18px;padding-left:16px}}
+@media(max-width:560px){header .btn{display:none}.logo{font-size:17px}}
 </style>
 <header><div class="in">
 <a class="logo" href="#start"><svg aria-hidden="true"><use href="#blom"/></svg>Bredbandsdemokraterna</a>
-<nav aria-label="Meny"><a href="#manifest">Valmanifest</a><a href="#kompass">Valkompass</a><a href="#nattest">Testa ditt nät</a><a href="#spela">Spela</a></nav>
-<a class="btn" href="#rosta">Rösta</a>
+<nav id="meny" aria-label="Meny"><a href="#politik">Vår politik</a><a href="#nytt">Mitt parti</a><a href="#engagera">Engagera dig</a><a href="lattlast.html">Lättläst</a><div id="sprak"><button id="sprakb" aria-expanded="false" aria-controls="sprakl">Other languages</button><ul id="sprakl" role="menu" hidden><li role="none"><button role="menuitemradio" aria-checked="false" id="dand">Danderydska</button></li></ul></div></nav>
+<button class="btn or" data-medlem data-dand="Ställ dig i kö">Bli medlem</button>
+<button id="oppna" aria-expanded="false" aria-controls="meny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Meny</button>
 </div></header>
 
 <style>
-#start{background:var(--or);overflow:hidden}
-#start .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;gap:24px;padding:0 max(5vw,16px);max-width:1280px}
-#start .txt{position:relative;z-index:1;align-self:center;padding:48px 0}
-h1{font-size:clamp(56px,8.6vw,112px);line-height:.92;letter-spacing:-.04em}
-#start p{font-size:clamp(22px,2.7vw,32px);line-height:1.2;font-weight:700;margin:22px 0 28px;text-wrap:balance}
-#start small{display:block;margin:18px 0 -6px;font-size:18px;font-weight:700}
-#start .bild{display:block;width:100%;height:auto;overflow:visible}
-@media(max-width:700px){#start .in{grid-template-columns:minmax(0,1fr);gap:0}#start .txt{padding:36px 0 8px}}
+#start{background:var(--ink);color:#fff}
+#topp{position:relative;overflow:hidden;background:#FFD9BD;height:112vw;height:clamp(78vw,calc(100svh - 246px - env(safe-area-inset-top)),125vw)}
+#topp div{position:absolute;inset:0;transition:opacity .9s}#topp .in_{opacity:0}#topp img{position:absolute;top:0;left:50%;height:100%;width:auto;aspect-ratio:4/5;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}#topp img.bak{width:150%;height:130%;top:-15%;max-width:none;object-fit:cover;object-position:50% 70%;filter:blur(34px);-webkit-mask-image:none;mask-image:none}
+#start .panel{padding:18px var(--hus) 34px}
+h1{font-size:clamp(34px,6.4vw,84px);letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+#start .kn{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 18px}#start .kn .btn{border:2px solid var(--or);background:none;color:#fff}#start .kn .btn:hover{background:rgb(255 255 255/.12)}
+#start p{font-size:17px}.lank{font:inherit;font-weight:700;background:none!important;color:inherit;padding:10px 0;min-height:44px;border-radius:4px;text-decoration:underline;text-underline-offset:4px}
+#start :focus-visible{outline-color:#fff}
+@media(min-width:700px){#start{--b:min(46vw,calc((100svh - 72px)*.8),660px);display:grid;grid-template-columns:minmax(0,1fr) var(--b);align-items:stretch}#topp{order:2;height:auto;aspect-ratio:4/5}#topp img{-webkit-mask-image:none;mask-image:none}#topp img.bak{display:none}#start .panel{display:flex;flex-direction:column;justify-content:center;padding:32px clamp(28px,4vw,64px) 32px max(4vw,calc((100vw - 1280px)/2))}}
 </style>
-<section id="start"><div class="in">
-<div class="txt"><h1>Grattis Täby!</h1><small>Frihet, jämlikhet, bredband.</small><p>Ni har redan hans wifi. Nu får ni hela paketet.</p><a class="btn" href="#rosta">Han har min röst</a></div>
-<svg class="bild" viewBox="0 0 640 580" role="img" aria-label="Tecknad partiledare i kostym står i sin trädgård och håller fram handen">
-<g fill="none" stroke="#FF8B45" stroke-width="34"><circle cx="446" cy="118" r="130"/><circle cx="446" cy="118" r="215"/><circle cx="446" cy="118" r="300"/><circle cx="446" cy="118" r="385"/></g>
-<path d="M-900 470C-300 400 60 400 250 440C420 474 560 400 1500 440V600H-900Z" fill="#46A06C"/>
-<g><path d="M508 396h112v76H508z" fill="#A8322A"/><path d="M496 400l68-50 68 50z" fill="#17172B"/><path d="M526 414h26v26h-26zM580 414h22v58h-22z" fill="#fff"/><path d="M526 427h26M539 414v26" stroke="#A8322A" stroke-width="3"/></g>
-<g><path d="M94 500V350" stroke="#6B3F26" stroke-width="22" stroke-linecap="round"/><path d="M20 330c-26-60 26-104 62-96c22-44 96-34 98 12c42 14 40 78 2 94c-22 34-134 34-162-10z" fill="#2F7D4F"/><path d="M82 234c22-44 96-34 98 12c42 14 40 78 2 94c-14 20-60 28-98 22c70-20 70-100-2-128z" fill="#256640"/><g fill="#E3342B"><circle cx="54" cy="292" r="12"/><circle cx="104" cy="264" r="12"/><circle cx="150" cy="298" r="12"/><circle cx="98" cy="326" r="12"/><circle cx="172" cy="258" r="12"/></g></g>
-<path d="M-900 520C-200 470 200 520 420 506C620 494 900 520 1500 490V600H-900Z" fill="#2F7D4F"/>
-<g fill="#E3342B"><circle cx="40" cy="528" r="11"/><circle cx="78" cy="544" r="11"/><circle cx="132" cy="530" r="11"/><circle cx="160" cy="552" r="11"/><circle cx="500" cy="534" r="11"/></g>
-<ellipse cx="356" cy="566" rx="120" ry="12" fill="#17172B" opacity=".3"/><image href="johannes.webp" x="196" y="20" width="304" height="550"/>
-</svg>
-</div></section>
+<section id="start"><div id="topp"><div><img class="bak" src="bilder/topp-1.webp" alt=""><img src="bilder/topp-1.webp" width="1200" height="1500" alt="Johannes barfota i sin trädgård"></div></div>
+<div class="panel"><h1>Stärk signalen – engagera dig</h1><div class="kn"><button class="btn or" data-medlem data-dand="Ställ dig i kö">Bli medlem</button><button class="btn" data-svar="Vi tar pant." data-dand="Investera">Donera</button><a class="btn" href="#politik">Vår politik</a></div><p>Se vad som händer: <button class="lank" id="tradgard">Hitta Johannes i trädgården</button></p></div></section>
+
 
 <style>
-#rosta .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 64px;align-items:center}
-#rosta p{margin-top:14px}
-.rakn{background:var(--ink);color:#fff;border-radius:24px;padding:32px 24px;text-align:center}
-.rakn b{display:block;font-size:clamp(96px,17vw,168px);line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.rakn button{background:var(--or);color:var(--ink);width:100%;font-size:21px;min-height:64px;margin-top:20px}.rakn button:hover{background:#ff8b45}
-.rakn button:focus-visible{outline-color:#fff}
-.rakn p{min-height:1.5em}
-#rosta #ofta{font-size:22px;font-weight:700;margin-top:10px}#rosta #kvitto{margin-top:16px;font-size:16px;color:#FFC08F}#rosta #lugn{margin:16px 8px 0;font-size:16px}#kvitto a{color:inherit}
-#skylt{background:var(--or);color:var(--ink);font-weight:700;font-size:21px;line-height:1.25;border-radius:12px;padding:16px;animation:bl 1.2s steps(2,jump-none) 6}
-@keyframes bl{from{background:#fff}to{background:var(--or)}}
+#nytt{background:var(--ljus)}#nytt h2{margin-bottom:32px}
+.nyh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.nyh article{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--linje);border-radius:14px;overflow:hidden}
+.topp3 .stor{grid-column:span 2;grid-row:span 2}.topp3 .stor .bild{flex:1;min-height:0}.topp3 .stor img{height:100%}
+.rest{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:24px}.rest[hidden]{display:none}.rest article{grid-column:span 2}.rest article:nth-child(n+4){grid-column:span 3}#fler{margin-top:28px;background:none;color:var(--ink);border:2px solid var(--ink)}#fler:hover{background:var(--ink);color:#fff}#fler[hidden]{display:none}
+.nyh .bild{position:relative}.nyh img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.nyh .bild span{position:absolute;left:0;bottom:0;background:var(--ink);color:#fff;font-size:15px;font-weight:700;padding:7px 14px;border-radius:0 12px 0 0}
+.nyh .txt{padding:18px 20px 24px}.nyh small{display:inline-block;font-size:14px;font-weight:700;color:#B23A00;margin-bottom:6px}
+.nyh h3{font-size:24px;line-height:1.12}.nyh .stor h3{font-size:clamp(28px,3.4vw,42px)}.nyh p{margin-top:8px}
+.nyh a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--or)}.nyh a::after{content:"";position:absolute;inset:0}.nyh article:has(a:hover){border-color:var(--ink)}
+@media(max-width:960px){.nyh,.rest{grid-template-columns:repeat(2,minmax(0,1fr))}.topp3 .stor{grid-row:auto}.rest article,.rest article:nth-child(n+4){grid-column:auto}.rest article:first-child{grid-column:span 2}}
+@media(max-width:620px){.nyh,.rest{grid-template-columns:minmax(0,1fr)}.nyh article,.rest article:first-child,.rest article:nth-child(n+4){grid-column:auto!important}#fler{width:100%}}
 </style>
-<section id="rosta" class="band"><div class="in">
-<div><h2>648 röster räckte till riksdagen. Johannes nöjer sig med Täby.</h2><p>”Demokrati fungerar bara om man röstar rätt. Rösta på mig nu, så ska ni slippa besväras av fler val.”</p></div>
-<div><div class="rakn"><b id="tal">648</b><p id="kvar" aria-live="polite">röster kvar till kommunhuset</p><p id="skylt" hidden>Valet är avgjort. Johannes är kommunalråd. Lösenordet kommer per post.</p><p id="ofta">Rösta tidigt. Rösta ofta.</p><button id="ja">Han har min röst</button><p id="kvitto" aria-live="polite" hidden></p></div><p id="lugn"><b>Lugn, det är bara en knapp.</b> Rösten är inte bindande och räknas inte i något riktigt val. Inget namn, inget BankID och inget medlemskap. Det enda som händer är att siffran ändras och att Johannes blir lite mallig.</p></div>
-</div></section>
+<section id="nytt" class="band"><div class="in"><h2>Senaste nytt</h2><div class="nyh topp3">
+<article class="stor"><div class="bild"><img src="bilder/intervju.webp" width="1600" height="900" loading="lazy" alt="En tom fåtölj och en mikrofon"><span>30 december 2026</span></div><div class="txt"><small>Nyhet</small><h3><a href="intervju.html">Johannes lämnar intervju i vredesmod</a></h3><p>”Jag är här för att prata bredband.”</p></div></article>
+<article><div class="bild"><img src="bilder/ledning.webp" width="1600" height="900" loading="lazy" alt="Johannes fem gånger i olika kläder"><span>28 december 2026</span></div><div class="txt"><small>Nyhet</small><h3><a href="ledning.html">Här är partiets nya ledning</a></h3><p>Johannes, Johannes och Johannes.</p></div></article>
+<article><div class="bild"><img src="bilder/jultal.webp" width="1600" height="900" loading="lazy" alt="Johannes i kostym framför en julgran"><span>24 december 2026</span></div><div class="txt"><small>Nyhet</small><h3><a href="jultal.html">Johannes jultal 2026</a></h3><p>Talet sågs av hela Täby kyrkby. Han stod utanför och höll det.</p></div></article>
+</div><div class="nyh rest" id="flerl" hidden>
+<article><div class="bild"><img src="bilder/elsladd.webp" width="1600" height="900" loading="lazy" alt="En orange förlängningssladd mellan två hus"><span>22 december 2026</span></div><div class="txt"><small>Nyhet</small><h3><a href="elsladd.html">Nu förlänger vi elsladden</a></h3><p>Den når nu till grannen.</p></div></article>
+<article><div class="bild"><img src="bilder/kommunalrad.webp" width="1600" height="900" loading="lazy" alt="Johannes vid en talarstol"><span>19 december 2026</span></div><div class="txt"><small>Nyhet</small><h3><a href="kommunalrad.html">Johannes är redo att bli kommunalråd</a></h3><p>Ingen har frågat. Men han är redo.</p></div></article>
+<article><div class="bild"><img src="bilder/forhandling.webp" width="1600" height="900" loading="lazy" alt="Johannes ensam vid ett bord klockan tre på natten"><span>15 december 2026</span></div><div class="txt"><small>Nyhet</small><h3><a href="forhandling.html">Partiet enigt efter nattlång förhandling</a></h3><p>Johannes satt uppe till tre. Till slut gav han med sig.</p></div></article>
+<article><div class="bild"><img src="bilder/lacka.webp" width="1600" height="900" loading="lazy" alt="En bunker i genomskärning med vatten på golvet"><span>11 december 2026</span></div><div class="txt"><small>Nyhet</small><h3><a href="lacka.html">Läcka i <span data-dand="Vinkällaren">Folkbunkern</span></a></h3><p>Det var inte uppgifter. Det var vatten.</p></div></article>
+<article><div class="bild"><img src="bilder/partikassan.webp" width="1600" height="900" loading="lazy" alt="En kassakista full med pantburkar"><span>8 december 2026</span></div><div class="txt"><small>Nyhet</small><h3><a href="partikassan.html">Partikassan granskad</a></h3><p>Revisorn hittade 214 kronor. Allt i pant.</p></div></article>
+<article class="utan"><div class="txt"><small>Nyhet, 12 oktober 2026</small><h3><a href="appelkris.html">Äppelkris i Täby kyrkby</a></h3><p>Grannarna låtsas att de inte är hemma.</p></div></article>
+<article class="utan"><div class="txt"><small>Nyhet, 24 augusti 2026</small><h3><a href="liggunderlag.html">Tre liggunderlag borta efter natten</a></h3><p>Partiet misstänker sina egna.</p></div></article>
+</div><button id="fler" aria-expanded="false" aria-controls="flerl">Fler nyheter</button></div></section>
 
 <style>
-#matning{background:var(--pad)}
-.stapel{display:grid;gap:18px;margin:32px 0 20px}
-.stapel i{transition:width .5s}.stapel .hopp{animation:hopp .5s}@keyframes hopp{40%{background:#ffb27e;transform:scaleY(1.12)}}
-.stapel div{font-weight:700;font-size:19px}
-.stapel i{display:flex;align-items:center;justify-content:flex-end;height:58px;margin-top:4px;padding-right:12px;background:#fff;border-radius:0 10px 10px 0;font-style:normal;font-size:26px;white-space:nowrap;min-width:90px}
-.stapel div:first-child i{background:var(--or);height:96px;font-size:52px;letter-spacing:-.03em}
+#vissel{background:var(--ink);color:#fff}#vissel .vk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 64px;align-items:start}#vissel h2+p{margin-top:16px;font-size:20px;max-width:26em}
+#vissel textarea{display:block;width:100%;font:inherit;font-size:19px;color:var(--ink);background:#fff;border:0;border-radius:14px;padding:16px 18px;min-height:118px;resize:vertical}#vissel :focus-visible{outline-color:var(--or)}
+#vissel .un{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px}#vissel .un span{font-size:16px;color:#C9CDE0}#vissel form button{background:var(--or);color:var(--ink);min-width:140px}#vissel form button:hover{background:#ff8b45}
+#visselsvar{margin-top:16px;font-weight:700;font-size:19px;color:#FFC08F}#visselsvar:empty{display:none}
+#tipsl{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 48px}#tipsl li{border-top:2px solid #4A4A6A;padding:16px 0 20px;font-size:21px;line-height:1.3;font-weight:700;overflow-wrap:anywhere}#tipsl[hidden]{display:none}
+@media(max-width:760px){#vissel .vk{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="matning" class="band"><div class="in"><h2>Täby har redan bestämt sig</h2>
-<div class="stapel"><div>Bredbandsdemokraterna<i id="opi">104 %</i></div><div>Vet ej, har för dåligt wifi<i id="vet">31 %</i></div><div>Alla andra partier<i id="and">22 %</i></div></div>
-<p><b id="stamp">Varje röst ger partiet en procent till.</b></p><p>Felmarginal plus minus 40. Precis som partiledaren.</p></div></section>
+<section id="vissel" class="band"><div class="in"><div class="vk"><div><h2>Visselblåsaren</h2><p>Vet du något om partiledaren? Du är anonym. Johannes gissar ändå.</p></div>
+<form id="visselform"><textarea id="tips" maxlength="200" rows="3" aria-label="Ditt tips" aria-describedby="tipsn"></textarea><div class="un"><span id="tipsn">0 av 200 tecken</span><button>Läck</button></div><p id="visselsvar" role="status"></p></form></div>
+<ul id="tipsl" hidden></ul></div></section>
+
+<style>.avd{padding:clamp(40px,6vw,76px) max(5vw,16px);text-align:center;font-weight:700;font-size:clamp(30px,5vw,60px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}.avd.vit{background:#fff}.avd.mork{background:var(--ink);color:#fff}</style>
+
+<p class="avd vit">Frihet, jämlikhet, bredband.</p>
 
 <style>
-#manifest{background:var(--or)}
-#manifest ul{list-style:none;margin:36px 0 0;padding:0}
-#manifest li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:4px 40px;padding:20px 0;border-top:3px solid var(--ink)}
-#manifest h3{font-size:clamp(24px,3vw,32px)}#manifest li p{font-size:19px}
-#manifest .slut{font-size:clamp(24px,3.4vw,36px);font-weight:700;line-height:1.15;border-top:3px solid var(--ink);padding-top:24px}
-@media(max-width:640px){#manifest li{grid-template-columns:minmax(0,1fr)}}
+#politik{background:var(--or)}
+#politik ul{list-style:none;margin:36px 0 0;padding:0}
+#politik li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:4px 40px;padding:20px 0;border-top:3px solid var(--ink)}
+#politik h3{font-size:clamp(24px,3vw,32px)}#politik li p{font-size:19px}
+#politik .slut{font-size:clamp(24px,3.4vw,36px);font-weight:700;line-height:1.15;border-top:3px solid var(--ink);padding-top:24px}
+@media(max-width:640px){#politik li{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="manifest" class="band"><div class="in"><h2>Täby ska aldrig lagga efter.</h2>
+<section id="politik" class="band"><div class="in"><h2>Täby ska aldrig lagga efter.</h2>
 <ul>
 <li><h3>Säg upp ert bredband</h3><p>Lösenordet står på min brevlåda.</p></li>
-<li><h3>Folkbunkern</h3><p>Ett hem för alla. Under jord. Danderyd ska betala.</p></li>
+<li><h3><span data-dand="Vinkällaren">Folkbunkern</span></h3><p>Ett hem för alla. Under jord. <span data-dand="Täby ska betala.">Danderyd ska betala.</span></p></li>
 <li><h3>Shamangaranti</h3><p>Egen husshaman inom 90 dagar. Akuta fall hänvisas till 1177.</p></li>
 <li><h3>Sänkt trottoarkant</h3><p>Andra partier vill sänka skatten. Vi börjar där det tar i.</p></li>
 <li><h3>Köfri Vikingaväg</h3><p>Alla jobbar hemma. Ni har ju wifi.</p></li>
-<li><h3>Tryggare pension</h3><p>Panten ska räknas som pensionssparande.</p></li>
+<li><h3>Tryggare pension</h3><p data-dand="Utdelningen ska räknas som pensionssparande.">Panten ska räknas som pensionssparande.</p></li>
 <li><h3>Cirkulär ekonomi</h3><p>Alla ska ha rätt att kissa på sin egen tomt.</p></li>
 <li><h3>Mer tid, färre val</h3><p>Skottår varje år. Valår aldrig.</p></li>
 </ul>
@@ -124,22 +141,56 @@ h1{font-size:clamp(56px,8.6vw,112px);line-height:.92;letter-spacing:-.04em}
 <section id="sista" class="band"><figure><blockquote><span>Jag vill inte vara ert val i år.</span> <span>Jag vill vara ert sista.</span></blockquote><figcaption>Johannes, partiledare</figcaption></figure></section>
 
 <style>
-.cit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:44px 64px;margin:0 0 clamp(56px,8vw,88px)}
-blockquote{margin:0;font-size:clamp(24px,2.9vw,33px);line-height:1.18;font-weight:700;letter-spacing:-.015em}
-blockquote::before{content:"”";display:block;color:var(--or);font-size:92px;line-height:.8;height:44px}
-.tal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:28px}
-.tal p{background:var(--ink);color:#fff;border-radius:20px;padding:28px 24px;font-size:23px;line-height:1.25;font-weight:700}
+#rosta .rub p{margin-top:14px;max-width:36em;font-size:19px}
+#rosta .par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;margin-top:32px;align-items:stretch}
+#rostruta{background:var(--ink);color:#fff;border-radius:24px;padding:26px 24px 24px;text-align:center;scroll-margin-top:12px;display:flex;flex-direction:column;justify-content:center}
+#rostruta b{display:block;font-size:clamp(84px,13vw,150px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#rostruta p{margin-top:8px}#rostruta #kvar{font-size:19px;min-height:1.5em}#rostruta #ofta{font-size:22px;font-weight:700}#rostruta .lagg{margin-top:2px}
+#ja{background:var(--or);color:var(--ink);width:100%;font-size:21px;min-height:64px;margin-top:16px}#ja:hover{background:#ff8b45}#ja:focus-visible{outline-color:#fff}
+#rostruta #kvitto{margin-top:14px;font-size:16px;color:#FFC08F}#kvitto a{color:inherit}
+#skylt{background:var(--or);color:var(--ink);font-weight:700;font-size:21px;line-height:1.25;border-radius:12px;padding:16px;animation:bl 1.2s steps(2,jump-none) 6}
+@keyframes bl{from{background:#fff}to{background:var(--or)}}
+#rostruta #lugn{margin-top:12px;font-size:15px;line-height:1.35;color:#D5D8E8;text-wrap:balance}
+#matning{background:var(--pad);border-radius:24px;padding:26px 24px 28px;scroll-margin-top:12px;display:flex;flex-direction:column;justify-content:center}#matning h3{font-size:clamp(26px,3vw,36px)}
+.stapel{display:grid;gap:14px;margin:18px 0 18px}
+.stapel i{transition:width .5s}.stapel .hopp{animation:hopp .5s}@keyframes hopp{40%{background:#ffb27e;transform:scaleY(1.12)}}
+.stapel div{font-weight:700;font-size:18px}
+.stapel i{display:flex;align-items:center;justify-content:flex-end;height:46px;margin-top:4px;padding-right:12px;background:#fff;border-radius:0 10px 10px 0;font-style:normal;font-size:24px;white-space:nowrap;min-width:90px}
+.stapel div:first-child i{background:var(--or);height:76px;font-size:46px;letter-spacing:-.03em}
+#matning blockquote{margin-top:22px;font-size:clamp(32px,3.6vw,44px);line-height:1.05}
+@media(max-width:760px){#rosta .par{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:26px}#rostruta{padding:18px 18px 18px}#rostruta p{margin-top:6px}#rostruta #kvar{font-size:17px}#rostruta .lagg{font-size:16px;margin-top:0}#ja{margin-top:12px}#rostruta #lugn{margin-top:10px}#matning h3{font-size:23px}#matning{padding:20px 18px 24px}.stapel{margin-top:12px}}
+#fast{display:none}
+@media(max-width:760px){
+#fast{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:#fff;border-top:1px solid var(--linje);box-shadow:0 -6px 20px rgb(23 23 43/.1);padding:9px var(--hus) calc(9px + env(safe-area-inset-bottom));transition:transform .25s,visibility .25s}
+#fast.bort{transform:translateY(110%);visibility:hidden}
+#fast button{background:var(--or);color:var(--ink);font-size:19px;min-height:52px;padding:8px 14px}#fast p{font-size:15px;line-height:1.1;text-align:center;min-width:76px}#fast p b{display:block;font-size:26px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}#fast #fasts{grid-column:1/-1;text-align:left;font-weight:700;line-height:1.3;font-size:16px;padding:3px 0}#fast #fasts:empty{display:none}
+html{scroll-padding-bottom:88px}footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}}
 </style>
-<section id="citat" class="band"><div class="in">
-<div class="cit">
-<blockquote>Jag har lyssnat på väljarna. Sen laggade det, så resten bestämde jag själv.</blockquote>
-<blockquote>Andra politiker lovar guld och gröna skogar. Jag lovar äpplen. Väldigt många äpplen. Kom och hämta, snälla.</blockquote>
-<blockquote>Mitt nätverk är öppet för alla. Mina liggunderlag är det inte.</blockquote>
-<blockquote>Jag har varit Sommarskuggan i flera år. Nu kliver jag fram i ljuset.</blockquote>
-</div>
-<h2>Historiska tal</h2>
-<div class="tal"><p>Jag har en dröm. Att alla barn i Täby ska ha full täckning.</p><p>Fråga inte vad kommunen kan göra för dig. Fråga om du får låna mitt wifi.</p><p>Riv den här muren! Vi behöver stenarna till bunkern.</p></div>
+<section id="rosta" class="band"><div class="in">
+<div class="rub"><h2>648 röster räckte till riksdagen. Johannes nöjer sig med Täby.</h2><p>”Demokrati fungerar bara om man röstar rätt. Rösta på mig nu, så ska ni slippa besväras av fler val.”</p></div>
+<div class="par"><div id="rostruta"><b id="tal">648</b><p id="kvar" aria-live="polite">röster kvar till kommunhuset</p><p id="skylt" hidden>Valet är avgjort. Johannes är kommunalråd. Lösenordet kommer per post.</p><p id="ofta">Rösta tidigt. Rösta ofta.</p><p class="lagg">Röstar du på någon annan kan det tyvärr börja lagga.</p><button id="ja">Han har min röst</button><p id="lugn">Det här är bara en knapp. Rösten räknas inte i något riktigt val, men Johannes blir glad.</p><p id="kvitto" aria-live="polite" hidden></p></div>
+<div id="matning"><h3>Täby har redan bestämt sig</h3>
+<div class="stapel"><div>Bredbandsdemokraterna<i id="opi">104 %</i></div><div>Vet ej, har för dåligt wifi<i id="vet">31 %</i></div><div>Alla andra partier<i id="and">22 %</i></div></div>
+<p><b id="stamp">Varje röst ger partiet en procent till.</b></p><p>Felmarginal plus minus 40. Precis som partiledaren.</p><blockquote>Sluta räkna! Vi leder.</blockquote></div></div>
 </div></section>
+<div id="fast"><p id="fasts" role="status"></p><button id="ja2">Han har min röst</button><p><b id="fastn">648</b><span id="fastt">röster kvar</span></p></div>
+
+<style>
+#engagera h2{margin-bottom:32px}.tre{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.tre>*{display:flex;flex-direction:column;justify-content:space-between;gap:36px;text-align:left;border-radius:18px;padding:26px 24px;min-height:220px;background:var(--pad);color:var(--ink);white-space:normal}
+.tre h3{font-size:clamp(26px,2.8vw,34px)}.tre p{font-size:20px}.tre button{background:var(--or)}.tre button:hover{background:#ff8b45}.tre button.ljus{background:var(--pad)}.tre button.ljus:hover{background:#c9d3dc}.tre em{font-style:normal;font-weight:500;font-size:20px;display:flex;justify-content:space-between;gap:12px;width:100%}.tre button>span{font-size:clamp(26px,2.8vw,34px);line-height:1.05;letter-spacing:-.02em}.tre button b{font-size:24px;line-height:1.2}.tre button>b{align-self:flex-end}
+@media(max-width:620px){.tre>*{min-height:0;gap:14px}}
+</style>
+<section id="engagera" class="band"><div class="in"><h2>Engagera dig</h2><div class="tre"><button id="quizb"><span>Quiz: Vad kan du om bunkrar?</span><b aria-hidden="true">→</b></button><button class="ljus" data-svar="Tack! Ställ den i kylen när du går förbi."><span>Ge en hyllningsgåva</span><em><span data-dand="Kyld champagne går bra.">Kall öl går bra.</span><b aria-hidden="true">→</b></em></button><button class="ljus" data-svar="Välkommen! Gropen är redan påbörjad."><span>Bli valarbetare</span><em>Ta med egen spade.<b aria-hidden="true">→</b></em></button></div></div></section>
+<style>
+dialog{border:0;border-radius:22px;padding:0;width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);background:#fff}dialog::backdrop{background:rgb(23 23 43/.72)}
+dialog .d{padding:28px clamp(20px,5vw,40px) 34px}dialog .x{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px;min-height:44px}dialog .x button{background:var(--pad);color:var(--ink);min-height:44px;padding:8px 16px;font-size:16px;margin-left:auto}
+dialog h2{font-size:clamp(28px,5vw,40px)}dialog .val{display:grid;gap:10px;margin:22px 0 0}dialog .val button{background:var(--pad);color:var(--ink);text-align:left;font-size:19px;min-height:58px}dialog .val button:hover:enabled{background:var(--or)}dialog .val button:disabled{cursor:default}dialog .val button.vald{outline:3px solid var(--ink);outline-offset:-3px}dialog .val button.ratt{background:var(--or)}
+#ratt{font-size:20px;margin:20px 0}.falt{display:grid;gap:8px;margin-top:22px}.falt label{font-weight:700}.falt input{font:inherit;font-size:20px;min-height:54px;width:100%;padding:10px 16px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)}.falt button{margin-top:8px}#rutai img{display:block;width:100%;height:auto;border-radius:16px;margin-top:20px}.dela{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}.dela [role=status]{font-weight:700}.dela [role=status]:empty{display:none}.vag{background:var(--pad)!important;color:var(--ink)!important}dialog strong.fem{display:block;font-size:clamp(76px,18vw,130px);line-height:1;letter-spacing:-.04em}
+</style>
+<dialog id="ruta" aria-labelledby="rutah"><div class="d"><div class="x"><span id="rutan"></span><button id="rutax">Stäng</button></div><div id="rutai"></div></div></dialog>
+
+<p class="avd mork">”Riv den här muren! Vi behöver stenarna till bunkern.”</p>
 
 <style>
 #kompass{background:var(--pad)}
@@ -162,17 +213,33 @@ blockquote::before{content:"”";display:block;color:var(--or);font-size:92px;li
 <section id="nattest" class="band"><div class="in"><h2>Testa ditt nät</h2>
 <svg viewBox="0 0 400 230" aria-hidden="true"><path d="M40 200A160 160 0 0 1 360 200" fill="none" stroke="#DDE4EA" stroke-width="38"/><path d="M40 200A160 160 0 0 1 86.9 86.9" fill="none" stroke="#FF6A13" stroke-width="38"/><g font-size="15" font-weight="700" fill="#17172B" text-anchor="middle"><text x="50" y="222">Ditt nät</text><text x="345" y="222">Johannes nät</text></g><g id="nal"><path d="M193 200L200 58L207 200Z" fill="#17172B"/></g><circle cx="200" cy="200" r="17" fill="#17172B"/></svg>
 <p id="svar" aria-live="polite">Hur snabbt är det egentligen hemma hos dig?</p>
-<div class="rad"><button id="testa">Testa ditt nät</button><a class="btn" href="#rosta">Rösta på Johannes</a></div></div></section>
+<div class="rad"><button id="testa">Testa ditt nät</button><a class="btn" href="#rostruta">Rösta på Johannes</a></div></div></section>
 
 <style>
 #spela{background:var(--or)}#spela .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:32px 64px;align-items:center}
 #spela p{margin:16px 0 26px;font-size:19px;max-width:32em}#spela .bi{display:block;border-radius:24px;overflow:hidden;box-shadow:0 0 0 8px var(--ink)}#spela img{display:block;width:100%;height:auto}
 @media(max-width:700px){#spela .in{grid-template-columns:minmax(0,1fr)}#spela .bi{max-width:270px;margin:0 8px}}
 </style>
-<section id="spela" class="band"><div class="in"><div><h2>Gör hela Täby orange</h2><p>Rätt valsedel ska i urnan. Fel valsedel ska i soptunnan. Tusenlappar och öl ska till Johannes. Fem banor, en valobservatör och noll moral.</p><a class="btn" href="spel/index.html">Starta valrörelsen</a></div><a class="bi" href="spel/index.html"><img src="spelbild.webp" width="600" height="1000" alt="Bild ur spelet: kartan över Täby är till hälften orange och Johannes står i päls"></a></div></section>
+<section id="spela" class="band"><div class="in"><div><h2>Gör hela Täby orange</h2><p>Rätt valsedel ska i urnan. Fel valsedel ska i soptunnan. Tusenlappar och öl ska till Johannes. Fem banor, en valobservatör och noll moral.</p><a class="btn" href="spel/index.html">Starta valrörelsen</a></div><a class="bi" href="spel/index.html"><img src="spelbild.webp" width="600" height="1080" alt="Bild ur spelet: kartan över Täby är till hälften orange och Johannes står i päls"></a></div></section>
 
 <style>
-footer{background:var(--ink);color:#fff;padding:40px max(5vw,16px)}
+.cit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:44px 64px;margin:0 0 clamp(56px,8vw,88px)}
+.tal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:28px}
+.tal p{background:var(--ink);color:#fff;border-radius:20px;padding:28px 24px;font-size:23px;line-height:1.25;font-weight:700}
+</style>
+<section id="citat" class="band"><div class="in">
+<div class="cit">
+<blockquote>Jag har lyssnat på väljarna. Sen laggade det, så resten bestämde jag själv.</blockquote>
+<blockquote>Andra politiker lovar guld och gröna skogar. Jag lovar äpplen. Väldigt många äpplen. Kom och hämta, snälla.</blockquote>
+<blockquote>Mitt nätverk är öppet för alla. Mina liggunderlag är det inte.</blockquote>
+<blockquote>Jag har varit Sommarskuggan i flera år. Nu kliver jag fram i ljuset.</blockquote>
+</div>
+<h2>Historiska tal</h2>
+<div class="tal"><p>Jag har en dröm. Att alla barn i Täby ska ha full täckning.</p><p>Fråga inte vad kommunen kan göra för dig. Fråga om du får låna mitt wifi.</p></div>
+</div></section>
+
+<style>
+footer{background:var(--ink);color:#fff;padding:40px var(--sid)}
 footer .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center}
 footer svg{width:52px;height:64px;color:var(--or)}footer p{flex:1 1 280px}
 </style>
@@ -193,13 +260,42 @@ const nu=()=>new Date().toLocaleString('sv-SE',{day:'numeric',month:'long',hour:
 const matning=()=>{const p=104+roster;$('opi').textContent=proc(p);$('opi').style.width='100%';$('vet').style.width=31/p*100+'%';$('and').style.width=22/p*100+'%';
  if(opi0!==null&&p>opi0){$('opi').classList.remove('hopp');void $('opi').offsetWidth;$('opi').classList.add('hopp');$('stamp').textContent='Senaste rösten räknades '+nu()+'. Varje röst ger partiet en procent till.'}opi0=p};
 const visa=()=>{matning();const k=MAL-roster,klar=k<=0;$('tal').textContent=klar?roster:k;$('skylt').hidden=!klar;
- $('kvar').textContent=klar?'röster totalt. Fler än riksdagen kräver.':roster?`Tack! Bara ${k} kvar till kommunhuset.`:'röster kvar till kommunhuset'};
-const rpc=async f=>{const v=await fetch(`${SUPABASE_URL}/rest/v1/rpc/${f}`,{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:'{}'});if(!v.ok)throw Error(v.status);const n=Number(await v.json());if(!Number.isFinite(n))throw Error('svar');return n};
-const delad=!!(SUPABASE_URL&&SUPABASE_KEY);let vantar=0,klarhamtad=false;
-const hamta=()=>rpc('antal_roster').then(n=>{if(!vantar&&n!==roster){if(!klarhamtad)opi0=null;roster=n;visa()}klarhamtad=true}).catch(()=>{});
-if(delad){visa();hamta();setInterval(()=>{if(!document.hidden)hamta()},5000)}else{roster=las();visa()}
-$('ja').onclick=()=>{roster++;visa();$('kvitto').hidden=false;$('kvitto').innerHTML=`Mottagen ${nu()}.<br>Partiet ökar till <a href="#matning">${proc(104+roster)} i opinionen</a>.`;if(!delad)return spara(roster);
- vantar++;rpc('rosta').then(n=>{vantar--;roster=Math.max(roster,n);visa()}).catch(()=>{vantar--;roster--;visa();$('kvitto').hidden=true;$('kvar').textContent='Det laggade. Rösta igen.'})};
+ $('kvar').textContent=klar?'röster totalt. Fler än riksdagen kräver.':roster?`Tack! Bara ${k} kvar till kommunhuset.`:'röster kvar till kommunhuset';$('fastn').textContent=klar?roster:k;$('fastt').textContent=klar?'röster totalt':k===1?'röst kvar':'röster kvar'};
+const anropa=(f,d={})=>fetch(`${SUPABASE_URL}/rest/v1/rpc/${f}`,{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify(d)}).then(v=>{if(!v.ok)throw Error(v.status);return v});
+const rpc=async f=>{const n=Number(await (await anropa(f)).json());if(!Number.isFinite(n))throw Error('svar');return n};
+const delad=!!(SUPABASE_URL&&SUPABASE_KEY);let vantar=0,klarhamtad=false,epok=0;
+const hamta=()=>{const e=epok;return rpc('antal_roster').then(n=>{if(e===epok&&!vantar&&n!==roster){if(!klarhamtad)opi0=null;roster=n;visa()}if(e===epok&&!vantar)toppbild();klarhamtad=true}).catch(()=>{})};
+/* Toppbilden följer antalet röster */
+const TOPP=['Johannes barfota i sin trädgård', 'Johannes i sandaler i sin trädgård', 'Johannes i kostym i sin trädgård', 'Johannes i päls och guldkedja i sin trädgård', 'Johannes som kung i sin trädgård'],STEG=[0,162,324,486,648];let steg=0;
+const toppbild=()=>{const n=STEG.filter(g=>roster>=g).length-1;if(n===steg)return;steg=n;const u=`bilder/topp-${n+1}.webp`,l=document.createElement('div'),bak=new Image(),b=new Image(1200,1500);bak.className='bak';bak.alt='';b.alt=TOPP[n];bak.src=b.src=u;l.className='in_';l.append(bak,b);
+ b.decode().catch(()=>{}).then(()=>{if(steg!==n)return;const gamla=[...$('topp').children];$('topp').append(l);void l.offsetWidth;l.className='';setTimeout(()=>gamla.forEach(x=>x.remove()),1000)})};
+if(delad){visa();hamta();setInterval(()=>{if(!document.hidden)hamta()},4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)hamta()})}else{roster=las();visa();toppbild()}
+/* Högst tio röster per dag och mobil. Räknas bara i webbläsaren. */
+const DAG='bbd-dag',MAXR=10,STOPP='Valobservatören har börjat titta. Kom tillbaka i morgon.';let minne=null,fastT=0;
+const idag=()=>new Date().toLocaleDateString('sv-SE'),dagens=()=>{let d=minne;try{d=JSON.parse(localStorage.getItem(DAG))||d}catch{}return d&&d.d===idag()?+d.n||0:0};
+const satt=n=>{minne={d:idag(),n:Math.max(0,n)};try{localStorage.setItem(DAG,JSON.stringify(minne))}catch{}};
+const fastsvar=t=>{$('fasts').textContent=t;clearTimeout(fastT);if(t)fastT=setTimeout(()=>{$('fasts').textContent=''},6000)};
+const rostaNu=()=>{if(dagens()>=MAXR){$('kvitto').hidden=false;$('kvitto').textContent=STOPP;fastsvar(STOPP);return}
+ satt(dagens()+1);epok++;roster++;visa();toppbild();fastsvar('');$('kvitto').hidden=false;$('kvitto').innerHTML=`Mottagen ${nu()}.<br>Partiet ökar till <a href="#matning">${proc(104+roster)} i opinionen</a>.`;if(!delad)return spara(roster);
+ vantar++;rpc('rosta').then(n=>{vantar--;epok++;roster=Math.max(roster,n);visa();toppbild()}).catch(()=>{vantar--;epok++;satt(dagens()-1);roster--;visa();toppbild();$('kvitto').hidden=true;$('kvar').textContent='Det laggade. Rösta igen.';fastsvar('Det laggade. Rösta igen.')})};
+$('ja').onclick=$('ja2').onclick=rostaNu;
+new IntersectionObserver(([p])=>$('fast').classList.toggle('bort',p.isIntersecting)).observe($('rostruta'));
+
+/* Dela: mobilens meny, annars kopieras länken */
+const SAJT='https://bredbandsdemokraterna.se/';
+const kopiera=async u=>{try{await navigator.clipboard.writeText(u);return true}catch{const t=document.createElement('textarea');t.value=u;t.style.cssText='position:fixed;top:0;opacity:0';(document.querySelector('dialog[open]')||document.body).append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();return ok}};
+const dela=async(d,st)=>{st.textContent='';const l=d.url;if(d.files){if(navigator.canShare?.({files:d.files}))d={files:d.files,text:l};else delete d.files}
+ if(navigator.share){try{await navigator.share(d);return}catch(e){if(e.name==='AbortError')return}}st.textContent=await kopiera(l)?'Länken är kopierad.':l};
+
+/* Nyheter */
+$('fler').onclick=()=>{$('flerl').hidden=false;$('fler').hidden=true;$('flerl').querySelector('a').focus({preventScroll:true})};
+
+/* Visselblåsaren. Tips visas först när de är godkända i Supabase. */
+$('tips').oninput=()=>{$('tipsn').textContent=$('tips').value.length+' av 200 tecken'};
+const visaTips=()=>anropa('godkanda_tips').then(v=>v.json()).then(a=>{$('tipsl').replaceChildren(...a.map(t=>{const l=document.createElement('li');l.textContent='Källor uppger: '+t.avslojande;return l}));$('tipsl').hidden=!a.length}).catch(()=>{});
+if(delad){visaTips();setInterval(()=>{if(!document.hidden)visaTips()},30000)}
+$('visselform').onsubmit=async e=>{e.preventDefault();const t=$('tips').value.trim(),s=$('visselsvar'),k=e.target.querySelector('button');if([...t].length<5){s.textContent='Skriv minst fem tecken.';$('tips').focus();return}
+ k.disabled=true;s.textContent='';try{if(delad)await anropa('lamna_tips',{tips_text:t});e.target.reset();$('tips').oninput();s.textContent='Tack. Uppgiften granskas av partiet, som är Johannes.'}catch{s.textContent='Det laggade. Försök igen om en stund.'}k.disabled=false};
 
 /* Valkompass */
 const FR=[["Hur många yxor behöver ett hushåll?", "En", "Tre", "Alla"], ["Ditt wifi laggar mitt i en match. Vem bär skulden?", "Operatören", "Grannen", "Jag, som inte bor närmare Johannes"], ["Ska Systembolaget sälja kall öl?", "Ja, självklart", "Nej, den kyls ändå i bunkern", "Spelar ingen roll, jag är bara här för panten"], ["Var köper du ditt kväve?", "På Plantagen", "På Bauhaus", "Jag köper öl. Kvävet kommer några timmar senare."]];
@@ -207,8 +303,8 @@ let fr=0;const kk=$('kk');
 const kompass=()=>{
  if(fr<FR.length){const [q,...s]=FR[fr];kk.innerHTML=`<p>Fråga ${fr+1} av ${FR.length}</p><h3>${q}</h3><div class="val">${s.map(x=>`<button>${x}</button>`).join('')}</div>`;
   kk.querySelectorAll('button').forEach(b=>b.onclick=()=>{fr++;kompass()})}
- else{kk.innerHTML='<p>Du matchar</p><strong>100 %</strong><h3>med Bredbandsdemokraterna</h3><p>Du svarade helt fritt. Resultatet var klart innan du började.</p><div class="rad"><a class="btn" href="#rosta">Rösta på Johannes</a><button>Gör om, få samma svar</button></div>';
-  kk.querySelector('button').onclick=()=>{fr=0;kompass()}}
+ else{kk.innerHTML='<p>Du matchar</p><strong>100 %</strong><h3>med Bredbandsdemokraterna</h3><p>Du svarade helt fritt. Resultatet var klart innan du började.</p><div class="rad"><a class="btn" href="#rostruta">Rösta på Johannes</a><button id="kdela">Dela</button><button class="vag" id="kom">Gör om, få samma svar</button></div><p class="dela"><span role="status" id="kds"></span></p>';
+  $('kom').onclick=()=>{fr=0;kompass()};$('kdela').onclick=()=>dela({text:'Jag matchar 100 % med Bredbandsdemokraterna. Vad får du?',url:SAJT+'#kompass'},$('kds'))}
 };kompass();
 
 /* Nättest */
@@ -217,6 +313,44 @@ $('testa').onclick=()=>{const b=$('testa'),n=$('nal');b.disabled=true;$('svar').
  setTimeout(()=>{n.style.transform='rotate(-74deg)'},1500);
  setTimeout(()=>{sv=(sv+1+Math.floor(Math.random()*2))%3;$('svar').textContent='För långsamt. '+SV[sv];b.disabled=false},2700)};
 
+
+/* Meny och språk */
+const oppna=pa=>{$('meny').classList.toggle('pa',pa);$('oppna').setAttribute('aria-expanded',pa)},sprak=pa=>{$('sprakl').hidden=!pa;$('sprakb').setAttribute('aria-expanded',pa)};
+$('oppna').onclick=()=>oppna(!$('meny').classList.contains('pa'));$('sprakb').onclick=()=>sprak($('sprakl').hidden);
+$('dand').onclick=()=>{const p=$('dand').getAttribute('aria-checked')!=='true';$('dand').setAttribute('aria-checked',p);document.querySelectorAll('[data-dand]').forEach(e=>{const t=e.textContent;e.textContent=e.dataset.dand;e.dataset.dand=t});oppna(false);sprak(false);scrollTo({top:0})};
+$('meny').addEventListener('click',e=>{if(e.target.closest('a'))oppna(false)});
+document.addEventListener('click',e=>{if(!e.target.closest('#sprak'))sprak(false);if(!e.target.closest('header'))oppna(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){sprak(false);oppna(false)}});
+
+/* Svarsrutor och bunkerquiz. Inget sparas eller skickas. */
+const ruta=$('ruta');$('rutax').onclick=()=>ruta.close();ruta.onclick=e=>{if(e.target===ruta)ruta.close()};
+document.querySelectorAll('[data-svar]').forEach(b=>b.onclick=()=>{$('rutan').textContent='';$('rutai').innerHTML=`<h2 id="rutah">${b.dataset.svar}</h2>`;ruta.showModal()});
+$('tradgard').onclick=()=>{$('rutan').textContent='';$('rutai').innerHTML='<h2 id="rutah">Johannes är upptagen. Han ber om fem minuter och en hink.</h2>';ruta.showModal()};
+
+/* Medlemskort. Namnet ritas i mobilen och skickas ingenstans. */
+const BAGAR=new Path2D('M90.4 110.4A155 155 0 0 1 309.6 110.4M122.2 142.2A110 110 0 0 1 277.8 142.2M154 174A65 65 0 0 1 246 174'),STJALK=new Path2D('M200 225V368'),BLAD=new Path2D('M200 197a23 23 0 1 0 .01 0ZM200 358C200 306 240 280 304 280C304 332 264 358 200 358ZM200 358C200 306 160 280 96 280C96 332 136 358 200 358Z');
+const blomma=(c,x,y,s,f)=>{c.save();c.translate(x,y);c.scale(s,s);c.translate(-60,-40);c.strokeStyle=c.fillStyle=f;c.lineCap='round';c.lineWidth=28;c.stroke(BAGAR);c.lineWidth=18;c.stroke(STJALK);c.fill(BLAD);c.restore()};
+const ritaKort=async namn=>{try{await document.fonts.load('700 90px "Familjen Grotesk"',namn+'Å')}catch{}
+ const d=document.createElement('canvas');d.width=1200;d.height=760;const c=d.getContext('2d'),F=n=>`700 ${n}px "Familjen Grotesk",system-ui,sans-serif`;
+ c.fillStyle='#FF6A13';c.fillRect(0,0,1200,760);blomma(c,760,150,2.1,'#FF8740');
+ blomma(c,64,58,.36,'#fff');c.fillStyle='#17172B';c.textBaseline='alphabetic';c.font=F(54);c.fillText('Bredbandsdemokraterna',186,140);
+ let s=132,rader;const ord=namn.split(/\s+/),bryt=()=>{const r=[''];for(const o of ord){const t=(r.at(-1)+' '+o).trim();if(c.measureText(t).width<=1072||!r.at(-1))r[r.length-1]=t;else r.push(o)}return r};
+ for(;s>30;s-=4){c.font=F(s);rader=bryt();if(rader.length<=2&&rader.every(r=>c.measureText(r).width<=1072))break}
+ rader.forEach((r,i)=>c.fillText(r,64,560-(rader.length-1-i)*s*1.02));
+ c.fillRect(64,606,1072,6);c.font=F(46);c.fillText('Medlem sedan: innan du frågade',64,686);
+ return new Promise(k=>d.toBlob(k,'image/png'))};
+let kortUrl='';
+const medlem=(namn='')=>{$('rutan').textContent='';$('rutai').innerHTML='<h2 id="rutah">Klart! Du var redan ansluten.</h2><form class="falt"><label for="mnamn">Ditt namn</label><input id="mnamn" maxlength="40" autocomplete="name" enterkeyhint="done" required><button class="or">Hämta medlemskort</button></form>';$('mnamn').value=namn;
+ $('rutai').querySelector('form').onsubmit=async e=>{e.preventDefault();const n=$('mnamn').value.trim().replace(/\s+/g,' ');if(!n)return $('mnamn').focus();e.target.querySelector('button').disabled=true;
+  const b=await ritaKort(n),fil=new File([b],'medlemskort.png',{type:'image/png'});URL.revokeObjectURL(kortUrl);kortUrl=URL.createObjectURL(b);
+  $('rutai').innerHTML='<h2 id="rutah">Klart! Du var redan ansluten.</h2><img id="mkort" width="1200" height="760"><div class="dela"><button class="or" id="mdela">Dela</button><a class="btn" id="mspara" download="medlemskort.png">Spara</a><button class="vag" id="mbyt">Ändra namn</button><span role="status" id="mds"></span></div>';
+  $('mkort').src=kortUrl;$('mkort').alt='Medlemskort för '+n+'. Medlem sedan: innan du frågade';$('mspara').href=kortUrl;$('mdela').onclick=()=>dela({files:[fil],text:'Medlem sedan: innan du frågade',url:SAJT},$('mds'));$('mbyt').onclick=()=>medlem(n);$('mdela').focus({preventScroll:true})}};
+document.querySelectorAll('[data-medlem]').forEach(b=>b.onclick=()=>{medlem();ruta.showModal()});
+const QZ=[["Vad är viktigast i en bunker?", ["Mat", "Vatten", "Täckning"], "Täckning. Resten går att beställa hem."], ["Hur djupt ska man gräva?", ["Två meter", "Fem meter", "Tills man når grannens"], "Tills man når grannens. Då har ni en tunnelbana."], ["Det knackar på luckan. Vad gör du?", ["Öppnar", "Håller tyst", "Frågar vad de har röstat på"], "Frågar vad de har röstat på. Vid fel svar har luckan tyvärr fastnat."], ["Hur länge räcker ölen?", ["En vecka", "En månad", "Vilken öl?"], "Vilken öl?"], ["Vem betalar?", ["Staten", "Kommunen", "Danderyd"], "Danderyd. De vet inte om det än."]];
+const quiz=i=>{if(i>=QZ.length){$('rutan').textContent='Resultat';$('rutai').innerHTML='<strong class="fem">5 av 5!</strong><h2 id="rutah">Du har fått en plats i bunkern. Ta med eget liggunderlag.</h2>';return}
+ const [f,s,v]=QZ[i];$('rutan').textContent=`Fråga ${i+1} av ${QZ.length}`;$('rutai').innerHTML=`<h2 id="rutah">${f}</h2><div class="val">${s.map(x=>`<button>${x}</button>`).join('')}</div><div id="efter" aria-live="polite"></div>`;
+ const kn=[...$('rutai').querySelectorAll('.val button')];kn.forEach(b=>b.onclick=()=>{kn.forEach(k=>k.disabled=true);b.classList.add('vald');kn[2].classList.add('ratt');$('efter').innerHTML=`<p id="ratt"><b>Rätt svar:</b> ${v}</p><button class="or">${i<QZ.length-1?'Nästa fråga':'Se resultatet'}</button>`;const n=$('efter').querySelector('button');n.onclick=()=>quiz(i+1);n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'})})};
+$('quizb').onclick=()=>{quiz(0);ruta.showModal()};
 }
 </script>
 </body>
